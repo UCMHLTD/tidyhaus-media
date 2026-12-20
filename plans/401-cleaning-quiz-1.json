@@ -1,0 +1,54 @@
+{
+ "id": 401,
+ "slug": "cleaning-quiz-1",
+ "mode": "quiz",
+ "title": "Cleaning quiz 1",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Only one in ten people get all four right. Let's see.",
+ "intro_card": "Can you get 4 out of 4?",
+ "questions": [
+  {
+   "q": "What shifts limescale on a tap best?",
+   "options": [
+    "Bleach",
+    "White vinegar",
+    "Washing-up liquid"
+   ],
+   "answer": 1,
+   "why": "It's an acid, so it dissolves the chalky build-up."
+  },
+  {
+   "q": "What should you NEVER mix with bleach?",
+   "options": [
+    "Cold water",
+    "Vinegar",
+    "More water"
+   ],
+   "answer": 1,
+   "why": "Together they release toxic chlorine gas."
+  },
+  {
+   "q": "Red wine on the carpet. First move?",
+   "options": [
+    "Rub it hard",
+    "Pour on hot water",
+    "Blot with cold water"
+   ],
+   "answer": 2,
+   "why": "Rubbing and heat push the stain deeper."
+  },
+  {
+   "q": "Easiest way to clean a microwave?",
+   "options": [
+    "Scrub it dry",
+    "Steam a bowl of lemon water",
+    "Bleach spray"
+   ],
+   "answer": 1,
+   "why": "The steam loosens the grime so it wipes straight off."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score",
+ "caption": "How many did you get? Comment your score down below \ud83d\udc47 #cleaningtips #quiz #ukhome #cleantok"
+}

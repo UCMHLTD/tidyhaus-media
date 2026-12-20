@@ -1,0 +1,80 @@
+{
+ "id": 301,
+ "slug": "driveway-chat-1",
+ "mode": "chat",
+ "title": "The Driveway War: the group chat",
+ "series": "The Driveway War",
+ "part": "4",
+ "chat_name": "Elm Close Neighbours",
+ "chat_sub": "Linda, Gary, Pat, Dev, you",
+ "chat_icon": "EC",
+ "me": "You",
+ "colours": {
+  "Linda": "#C2185B",
+  "Gary": "#1565C0",
+  "Pat": "#2E7D32",
+  "Dev": "#6A1B9A"
+ },
+ "voices": {
+  "Linda": "pFZP5JQG7iQjIQuC4Bku",
+  "Gary": "JBFqnCBsd6RMkjVDRZzb",
+  "Pat": "Xb7hH8MSUJpSbSDYk0k2",
+  "Dev": "onwK4e9ZLuTAKqWW03F9",
+  "You": "N2lVS1w4EtoT3dr4eOWO"
+ },
+ "messages": [
+  {
+   "from": "Linda",
+   "text": "Who wrote GM in my moss?"
+  },
+  {
+   "from": "Gary",
+   "text": "No idea. Lovely day though isn't it"
+  },
+  {
+   "from": "Pat",
+   "text": "GM as in good morning?"
+  },
+  {
+   "from": "Linda",
+   "text": "GM as in GARY MARTIN, Pat."
+  },
+  {
+   "from": "Dev",
+   "text": "wait Gary's surname is Martin??"
+  },
+  {
+   "from": "Linda",
+   "text": "Yes Dev. We were married for six years."
+  },
+  {
+   "from": "Dev",
+   "text": "YOU TWO WERE MARRIED"
+  },
+  {
+   "from": "Gary",
+   "text": "Can we not do this in the street chat"
+  },
+  {
+   "from": "Pat",
+   "text": "Too late, I've told my sister"
+  },
+  {
+   "from": "You",
+   "text": "Hi all, pressure washer here. Who's paying for the moss?"
+  },
+  {
+   "from": "Linda",
+   "text": "Him."
+  },
+  {
+   "from": "Gary",
+   "text": "Her."
+  },
+  {
+   "from": "Dev",
+   "text": "Comment down below who should pay"
+  }
+ ],
+ "caption": "The street group chat found out \ud83d\udc80 Who should pay? Comment down below \ud83d\udc47 #storytime #groupchat #ukhome #pressurewashing"
+}

@@ -537,10 +537,22 @@ def make_story(plan, slug, wd):
         ss = offsets[src] % max(0.1, cd - dur - 0.1) if cd > dur + 0.2 else 0
         offsets[src] = ss + dur
         seg = os.path.join(wd, f"seg{k:02d}.mp4")
-        sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-stream_loop", "-1", "-i", src,
-            "-t", f"{dur:.3f}", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-            f"fps={FPS},eq=contrast=1.08:saturation=1.15,format=yuv420p", "-an", "-c:v", "libx264",
-            "-preset", "veryfast", "-crf", "19", "-r", str(FPS), seg])
+        if plan.get("split"):
+            src2 = clips[(k + 1) % len(clips)]
+            cd2 = media_duration(src2)
+            ss2 = (ss + cd2 / 2) % max(0.1, cd2 - dur - 0.1) if cd2 > dur + 0.2 else 0
+            hh = H // 2
+            sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-stream_loop", "-1", "-i", src,
+                "-ss", f"{ss2:.2f}", "-stream_loop", "-1", "-i", src2, "-t", f"{dur:.3f}", "-filter_complex",
+                f"[0:v]scale={W}:{hh}:force_original_aspect_ratio=increase,crop={W}:{hh},fps={FPS}[a];"
+                f"[1:v]scale={W}:{hh}:force_original_aspect_ratio=increase,crop={W}:{hh},fps={FPS}[b];"
+                f"[a][b]vstack,eq=contrast=1.08:saturation=1.15,format=yuv420p[v]", "-map", "[v]", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(FPS), seg])
+        else:
+            sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-stream_loop", "-1", "-i", src,
+                "-t", f"{dur:.3f}", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+                f"fps={FPS},eq=contrast=1.08:saturation=1.15,format=yuv420p", "-an", "-c:v", "libx264",
+                "-preset", "veryfast", "-crf", "19", "-r", str(FPS), seg])
         segs.append(seg)
     lst = os.path.join(wd, "segs.txt"); open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     joined = os.path.join(wd, "joined.mp4")
@@ -646,7 +658,7 @@ def make_wyr(plan, slug, wd):
             add(wyr_frame(q["red"], q["blue"], title, center=str(n), out=os.path.join(wd, f"q{i}n{n}.png")), 0.8, ts)
         script.append(line)
     a = os.path.join(wd, "outro.mp3"); voice(plan["outro"], a)
-    add(wyr_frame(plan["intro_red"], plan["intro_blue"], title, center="?", dim="COMMENT YOUR PICKS 👇".replace(" 👇", ""),
+    add(wyr_frame(plan["intro_red"], plan["intro_blue"], title, center="?", dim="COMMENT YOUR PICKS BELOW",
                   out=os.path.join(wd, "outro.png")), media_duration(a) + 0.4, a)
     script.append(plan["outro"])
     # video: stills with durations; audio: concatenated clips padded to each still's duration
@@ -675,6 +687,176 @@ def make_wyr(plan, slug, wd):
             "caption": plan.get("caption", ""), "script": " ".join(script), "clips": []}
 
 
+# ---------------------------------------------------------------- group-chat story mode
+def chat_frame(plan, msgs, out, typing=None):
+    """Generic messenger look (own design, not any real app's UI)."""
+    im = Image.new("RGB", (W, H), (236, 229, 221)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 300], fill=(42, 46, 56))
+    d.ellipse([60, 150, 180, 270], fill=(181, 101, 74))
+    d.text((120, 210), plan["chat_icon"], font=ImageFont.truetype(FONT_BLACK, 54), fill="white", anchor="mm")
+    d.text((210, 185), plan["chat_name"], font=ImageFont.truetype(FONT_BLACK, 50), fill="white")
+    d.text((210, 245), plan.get("chat_sub", ""), font=ImageFont.truetype(FONT_BOLD, 32), fill=(190, 195, 205))
+    fb = ImageFont.truetype(FONT_BOLD, 44); fn = ImageFont.truetype(FONT_BLACK, 30)
+    blocks = []
+    for m in msgs:
+        me = m["from"] == plan.get("me")
+        words, lines, cur = m["text"].split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=fb) <= 700: cur = t
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        bw = max(d.textlength(l, font=fb) for l in lines) + 60
+        bh = len(lines) * 56 + (40 if me else 82)
+        blocks.append((m, me, lines, bw, bh))
+    if typing: blocks.append(({"from": typing, "text": ""}, typing == plan.get("me"), ["• • •"], 170, 130))
+    total_h = sum(b[4] + 24 for b in blocks)
+    y = max(340, H - 220 - total_h)
+    for m, me, lines, bw, bh in blocks:
+        x0 = W - 60 - bw if me else 60
+        col = (247, 224, 200) if me else (255, 255, 255)
+        d.rounded_rectangle([x0, y, x0 + bw, y + bh], radius=36, fill=col)
+        ty = y + 20
+        if not me:
+            d.text((x0 + 30, ty), m["from"], font=fn, fill=plan["colours"].get(m["from"], "#B5654A")); ty += 42
+        for l in lines:
+            d.text((x0 + 30, ty), l, font=fb, fill=(25, 25, 25)); ty += 56
+        y += bh + 24
+    if plan.get("series"):
+        f = ImageFont.truetype(FONT_BLACK, 44); t = f"{plan['series'].upper()} · PART {plan['part']}"
+        tw = d.textlength(t, font=f)
+        d.rounded_rectangle([W/2 - tw/2 - 30, 330, W/2 + tw/2 + 30, 400], radius=34, fill=(245, 217, 102))
+        d.text((W/2, 365), t, font=f, fill=(20, 20, 20), anchor="mm")
+    im.save(out); return out
+
+
+def make_chat(plan, slug, wd):
+    vis, auds, shown = [], [], []
+    voices = plan.get("voices", {})
+    vis.append((chat_frame(plan, [], os.path.join(wd, "c000.png")), 0.6)); s0 = os.path.join(wd, "s0.wav"); silence(s0, 0.6); auds.append(s0)
+    for i, m in enumerate(plan["messages"]):
+        vis.append((chat_frame(plan, shown[-7:], os.path.join(wd, f"t{i:03d}.png"), typing=m["from"]), 0.45))
+        st = os.path.join(wd, f"st{i}.wav"); silence(st, 0.45); auds.append(st)
+        shown.append(m)
+        a = os.path.join(wd, f"m{i:03d}.mp3")
+        global VOICE
+        old = VOICE; VOICE = voices.get(m["from"], old)
+        voice(m["text"], a); VOICE = old
+        ping = os.path.join(wd, f"p{i}.wav"); tone(ping, 0.09, 1568, 0.25)
+        ma = os.path.join(wd, f"ma{i}.wav")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", ping, "-i", a, "-filter_complex",
+            "[1:a]aresample=44100,aformat=channel_layouts=mono[v];[0:a][v]concat=n=2:v=0:a=1", ma])
+        vis.append((chat_frame(plan, shown[-7:], os.path.join(wd, f"c{i:03d}.png")), media_duration(ma) + 0.15))
+        auds.append(ma)
+    lst = os.path.join(wd, "v.txt")
+    open(lst, "w").write("".join(f"file '{p}'\nduration {d:.3f}\n" for p, d in vis) + f"file '{vis[-1][0]}'\n")
+    padded = []
+    for k, ((p, d), au) in enumerate(zip(vis, auds)):
+        o = os.path.join(wd, f"pa{k:03d}.wav")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", au, "-af", f"aresample=44100,apad=whole_dur={d:.3f}",
+            "-ac", "1", "-t", f"{d:.3f}", o]); padded.append(o)
+    al = os.path.join(wd, "a.txt"); open(al, "w").write("".join(f"file '{p}'\n" for p in padded))
+    vt = os.path.join(wd, "voice.wav")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", al, vt])
+    total = sum(d for _, d in vis)
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
+    out = os.path.join(VIDEOS, f"{slug}.mp4"); tmp = out + ".tmp.mp4"
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", vt, "-i", bed,
+        "-filter_complex", f"[0:v]fps={FPS},format=yuv420p[v];[2:a]volume=0.08[m];"
+        f"[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out)
+    strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
+    return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
+            "caption": plan.get("caption", ""), "script": " | ".join(f"{m['from']}: {m['text']}" for m in plan["messages"]),
+            "clips": []}
+
+
+# ---------------------------------------------------------------- quiz mode
+def quiz_frame(q, title, out, n=None, reveal=False, qnum=None):
+    im = Image.new("RGB", (W, H), (32, 36, 44)); d = ImageDraw.Draw(im)
+    tf = ImageFont.truetype(FONT_BLACK, 52)
+    d.rounded_rectangle([W/2 - d.textlength(title, font=tf)/2 - 34, 150, W/2 + d.textlength(title, font=tf)/2 + 34, 245],
+                        radius=48, fill=(245, 217, 102))
+    d.text((W/2, 197), title, font=tf, fill=(20, 20, 20), anchor="mm")
+    if qnum: d.text((W/2, 330), qnum, font=ImageFont.truetype(FONT_BOLD, 44), fill=(190, 195, 205), anchor="mm")
+    f, lines = _fit(d, q["q"], FONT_BLACK, W - 160, 420, 84)
+    y = 400
+    for ln in lines:
+        d.text((W/2, y), ln, font=f, fill="white", anchor="ma"); y += f.size * 1.15
+    y = max(y + 60, 860)
+    fo = ImageFont.truetype(FONT_BLACK, 56)
+    for i, opt in enumerate(q["options"]):
+        letter = "ABC"[i]
+        right = reveal and i == q["answer"]
+        wrong = reveal and i != q["answer"]
+        col = (76, 175, 80) if right else ((70, 74, 84) if wrong else (255, 255, 255))
+        txtc = "white" if (right or wrong) else (20, 20, 20)
+        d.rounded_rectangle([90, y, W - 90, y + 150], radius=40, fill=col)
+        d.text((150, y + 75), f"{letter}", font=fo, fill=txtc, anchor="lm")
+        ff, ls = _fit(d, opt, FONT_BOLD, W - 360, 130, 52)
+        d.text((240, y + 75), " ".join(ls), font=ff, fill=txtc, anchor="lm")
+        y += 185
+    if n is not None:
+        r = 90; cy = y + 120
+        d.ellipse([W/2 - r, cy - r, W/2 + r, cy + r], fill=(226, 61, 61))
+        d.text((W/2, cy), str(n), font=ImageFont.truetype(FONT_BLACK, 100), fill="white", anchor="mm")
+    if reveal and q.get("why"):
+        ff, ls = _fit(d, q["why"], FONT_BOLD, W - 160, 200, 46)
+        yy = y + 40
+        for l in ls:
+            d.text((W/2, yy), l, font=ff, fill=(220, 224, 230), anchor="ma"); yy += ff.size * 1.2
+    im.save(out); return out
+
+
+def make_quiz(plan, slug, wd):
+    title = plan.get("title_card", "CLEANING QUIZ")
+    vis, auds, script = [], [], []
+    a = os.path.join(wd, "intro.mp3"); voice(plan["intro"], a)
+    vis.append((quiz_frame({"q": plan["intro_card"], "options": []}, title, os.path.join(wd, "i.png")), media_duration(a)))
+    auds.append(a); script.append(plan["intro"])
+    for i, q in enumerate(plan["questions"]):
+        qn = f"QUESTION {i+1}/{len(plan['questions'])}"
+        line = q["q"] + " " + ". ".join(f"{'ABC'[k]}, {o}" for k, o in enumerate(q["options"])) + "."
+        a = os.path.join(wd, f"q{i}.mp3"); voice(line, a)
+        vis.append((quiz_frame(q, title, os.path.join(wd, f"q{i}.png"), qnum=qn), media_duration(a) + 0.1)); auds.append(a)
+        for n in (3, 2, 1):
+            t = os.path.join(wd, f"t{i}{n}.wav"); tone(t, 0.12, 880 if n > 1 else 1320)
+            tc = os.path.join(wd, f"tc{i}{n}.wav")
+            sh(["ffmpeg", "-loglevel", "error", "-y", "-i", t, "-af", "apad=whole_dur=0.8", "-t", "0.8", tc])
+            vis.append((quiz_frame(q, title, os.path.join(wd, f"q{i}n{n}.png"), n=n, qnum=qn), 0.8)); auds.append(tc)
+        rv = f"It's {'ABC'[q['answer']]}. {q.get('why','')}"
+        a = os.path.join(wd, f"r{i}.mp3"); voice(rv, a)
+        vis.append((quiz_frame(q, title, os.path.join(wd, f"r{i}.png"), reveal=True, qnum=qn), media_duration(a) + 0.3))
+        auds.append(a); script += [line, rv]
+    a = os.path.join(wd, "outro.mp3"); voice(plan["outro"], a)
+    vis.append((quiz_frame({"q": plan["outro_card"], "options": []}, title, os.path.join(wd, "o.png")), media_duration(a) + 0.4))
+    auds.append(a); script.append(plan["outro"])
+    lst = os.path.join(wd, "v.txt")
+    open(lst, "w").write("".join(f"file '{p}'\nduration {d:.3f}\n" for p, d in vis) + f"file '{vis[-1][0]}'\n")
+    padded = []
+    for k, ((p, d), au) in enumerate(zip(vis, auds)):
+        o = os.path.join(wd, f"pa{k:03d}.wav")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", au, "-af", f"aresample=44100,apad=whole_dur={d:.3f}",
+            "-ac", "1", "-t", f"{d:.3f}", o]); padded.append(o)
+    al = os.path.join(wd, "a.txt"); open(al, "w").write("".join(f"file '{p}'\n" for p in padded))
+    vt = os.path.join(wd, "voice.wav")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", al, vt])
+    total = sum(d for _, d in vis)
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
+    out = os.path.join(VIDEOS, f"{slug}.mp4"); tmp = out + ".tmp.mp4"
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", vt, "-i", bed,
+        "-filter_complex", f"[0:v]fps={FPS},format=yuv420p[v];[2:a]volume=0.08[m];"
+        f"[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out)
+    strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
+    return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
+            "caption": plan.get("caption", ""), "script": " ".join(script), "clips": []}
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
@@ -682,7 +864,7 @@ def make(plan_path):
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
     if "beats" not in plan:
-        best = {"story": make_story, "wyr": make_wyr}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
+        best = {"story": make_story, "wyr": make_wyr, "chat": make_chat, "quiz": make_quiz}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
         out = os.path.join(VIDEOS, f"{slug}.mp4")
         frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
         res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",

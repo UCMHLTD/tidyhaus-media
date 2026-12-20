@@ -1,16 +1,38 @@
 {
- "id": 201, "slug": "wyr-cleaning-1", "mode": "wyr", "title": "Would you rather: cleaning edition 1",
+ "id": 201,
+ "slug": "wyr-cleaning-1",
+ "mode": "wyr",
+ "title": "Would you rather: cleaning edition 1",
  "title_card": "WOULD YOU RATHER?",
  "intro": "Would you rather, cleaning edition. Be honest.",
- "intro_red": "CLEANING EDITION", "intro_blue": "BE HONEST",
+ "intro_red": "CLEANING EDITION",
+ "intro_blue": "BE HONEST",
  "questions": [
-  {"red": "clean the oven every week", "blue": "clean the toilet every day"},
-  {"red": "never do the dishes again", "blue": "never do laundry again"},
-  {"red": "have a spotless house but no hot water", "blue": "a messy house with a hot tub"},
-  {"red": "unclog a hair-filled drain", "blue": "clean out a mouldy fridge"},
-  {"red": "iron every shirt you own", "blue": "fold a mountain of fitted sheets"},
-  {"red": "live with someone who never cleans", "blue": "someone who cleans at 6am loudly"}
+  {
+   "red": "clean the oven every week",
+   "blue": "clean the toilet every day"
+  },
+  {
+   "red": "never do the dishes again",
+   "blue": "never do laundry again"
+  },
+  {
+   "red": "have a spotless house but no hot water",
+   "blue": "a messy house with a hot tub"
+  },
+  {
+   "red": "unclog a hair-filled drain",
+   "blue": "clean out a mouldy fridge"
+  },
+  {
+   "red": "iron every shirt you own",
+   "blue": "fold a mountain of fitted sheets"
+  },
+  {
+   "red": "live with someone who never cleans",
+   "blue": "someone who cleans at 6am loudly"
+  }
  ],
- "outro": "Comment your picks. Red or blue for each one.",
- "caption": "Cleaning edition 🔴🔵 which did you pick? #wouldyourather #cleaning #ukhome #satisfying"
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Cleaning edition \ud83d\udd34\ud83d\udd35 Comment your picks down below \ud83d\udc47 #wouldyourather #cleaning #ukhome #satisfying"
 }
