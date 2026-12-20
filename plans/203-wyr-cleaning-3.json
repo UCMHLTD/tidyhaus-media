@@ -1,0 +1,38 @@
+{
+ "id": 203,
+ "slug": "wyr-cleaning-3",
+ "mode": "wyr",
+ "title": "Would you rather: gross edition",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, gross edition. Do not watch this while eating.",
+ "intro_red": "GROSS EDITION",
+ "intro_blue": "DON'T EAT RIGHT NOW",
+ "questions": [
+  {
+   "red": "unclog a drain with your bare hands",
+   "blue": "clean a festival toilet with a sponge"
+  },
+  {
+   "red": "sleep on sheets that haven't been washed in a year",
+   "blue": "use a towel that's been damp for a week"
+  },
+  {
+   "red": "clean out a fridge after a power cut",
+   "blue": "empty a bin that's been left in the sun"
+  },
+  {
+   "red": "lick a clean toilet seat",
+   "blue": "use a toothbrush that fell on the bathroom floor"
+  },
+  {
+   "red": "find a slug in your slipper",
+   "blue": "find a hair in your sandwich"
+  },
+  {
+   "red": "wash up after a family of eight",
+   "blue": "clean the oven after a turkey explodes"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Gross edition \ud83e\udd22\ud83d\udd34\ud83d\udd35 Comment your picks down below \ud83d\udc47 #wouldyourather #cleaning #ukhome #gross"
+}

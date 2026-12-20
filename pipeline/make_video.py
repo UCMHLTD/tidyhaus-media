@@ -558,6 +558,19 @@ def make_story(plan, slug, wd):
     joined = os.path.join(wd, "joined.mp4")
     sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
     ass = os.path.join(wd, "caps.ass"); write_ass(words, ass)
+    if plan.get("title"):
+        # animated title card over the first ~2s: episode title pops in big, then fades
+        t = re.sub(r"[{}\\]", "", plan["title"]).upper()
+        ws, lines, cur = t.split(), [], ""
+        for w_ in ws:  # manual wrap, ~14 chars a line
+            if len((cur + " " + w_).strip()) > 14 and cur: lines.append(cur); cur = w_
+            else: cur = (cur + " " + w_).strip()
+        lines.append(cur); t = "\\N".join(lines)
+        ev = (f"Dialogue: 1,0:00:00.00,0:00:02.10,Title,,0,0,0,,{{\\pos({W//2},760)\\fad(0,250)"
+              f"\\fscx20\\fscy20\\t(0,220,\\fscx112\\fscy112)\\t(220,340,\\fscx100\\fscy100)}}{t}\n")
+        txt = open(ass).read().replace("[Events]", "[Events]", 1)
+        txt = txt.replace("Style: Cap,", "Style: Title,Inter Display Black,118,&H0040D6FF,&H0040D6FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,5,70,70,0\nStyle: Cap,", 1)
+        open(ass, "w").write(txt + ev)
     ban = os.path.join(wd, "banner.png"); banner_png(plan["series"], plan["part"], ban)
     bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
     out = os.path.join(VIDEOS, f"{slug}.mp4"); tmp = out + ".tmp.mp4"
@@ -857,6 +870,19 @@ def make_quiz(plan, slug, wd):
             "caption": plan.get("caption", ""), "script": " ".join(script), "clips": []}
 
 
+# ---------------------------------------------------------------- animated games
+def make_animated(plan, slug, wd):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import anim
+    out = os.path.join(VIDEOS, f"{slug}.mp4")
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, 240)
+    fn = anim.wyr_video if plan["mode"] == "wyr" else anim.quiz_video
+    total = fn(plan, wd, voice, media_duration, out, bed)
+    strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
+    return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
+            "caption": plan.get("caption", ""), "script": "", "clips": []}
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
@@ -864,7 +890,7 @@ def make(plan_path):
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
     if "beats" not in plan:
-        best = {"story": make_story, "wyr": make_wyr, "chat": make_chat, "quiz": make_quiz}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
+        best = {"story": make_story, "wyr": make_animated, "chat": make_chat, "quiz": make_animated}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
         out = os.path.join(VIDEOS, f"{slug}.mp4")
         frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
         res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",

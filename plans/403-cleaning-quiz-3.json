@@ -1,0 +1,54 @@
+{
+ "id": 403,
+ "slug": "cleaning-quiz-3",
+ "mode": "quiz",
+ "title": "Cleaning quiz 3",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Your nan would get all four of these right. Would you?",
+ "intro_card": "Your nan gets 4/4. Do you?",
+ "questions": [
+  {
+   "q": "Best way to clean a smelly kitchen sponge?",
+   "options": [
+    "Rinse it in cold water",
+    "Microwave it wet",
+    "Leave it in the sun"
+   ],
+   "answer": 1,
+   "why": "A wet sponge on high for a minute kills most germs. Never microwave it dry."
+  },
+  {
+   "q": "Why put a dry towel in the tumble dryer?",
+   "options": [
+    "It dries faster",
+    "It adds weight",
+    "It shrinks less"
+   ],
+   "answer": 0,
+   "why": "The dry towel soaks up moisture, so the load dries quicker."
+  },
+  {
+   "q": "What lifts a sweat stain from a white T-shirt?",
+   "options": [
+    "Hot iron",
+    "Baking soda paste",
+    "Fabric softener"
+   ],
+   "answer": 1,
+   "why": "Baking soda helps break it down before the wash. Heat sets it in."
+  },
+  {
+   "q": "Glass shower doors stay clear longest if you...",
+   "options": [
+    "Squeegee after every shower",
+    "Scrub them monthly",
+    "Leave the door shut"
+   ],
+   "answer": 0,
+   "why": "Removing water before it dries stops limescale spots forming."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Your nan gets 4/4 \ud83d\udc75 Comment your score down below \ud83d\udc47 #cleaningtips #quiz #ukhome #cleantok"
+}
