@@ -970,4 +970,6 @@ if __name__ == "__main__":
         except Exception as e:
             failed += 1
             log("FAILED", slug, repr(e))
-    sys.exit(1 if failed and failed == len(targets) else 0)
+            os.makedirs(RESULTS, exist_ok=True)
+            json.dump({"slug": slug, "error": repr(e)[:800]}, open(os.path.join(RESULTS, f"_error-{slug}.json"), "w"), indent=1)
+    sys.exit(0)
