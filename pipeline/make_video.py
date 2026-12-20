@@ -26,7 +26,7 @@ FONT_BOLD = os.path.join(ROOT, "pipeline", "fonts", "InterDisplay-Bold.otf")
 W, H, FPS = 1080, 1920, 30
 OFFLINE = os.environ.get("OFFLINE") == "1"
 ASTRA = os.environ.get("ASTRA_MODEL", "gpt-6.3-astra")
-VOICE = os.environ.get("ELEVEN_VOICE_ID", "Xb7hH8MSUJpSbSDYk0k2")  # "Alice", British
+VOICE = os.environ.get("ELEVEN_VOICE_ID", "onwK4e9ZLuTAKqWW03F9")  # "Daniel": male, British, calm/serious
 PASS_SCORE = float(os.environ.get("PASS_SCORE", "7"))
 SESSION = None
 
@@ -63,7 +63,7 @@ def voice(text, out_mp3):
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
         json={"text": text, "model_id": os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2"),
-              "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35,
+              "voice_settings": {"stability": 0.6, "similarity_boost": 0.75, "style": 0.12,
                                  "use_speaker_boost": True, "speed": float(os.environ.get("VOICE_SPEED", "1.0"))}},
         timeout=120)
     r.raise_for_status()
