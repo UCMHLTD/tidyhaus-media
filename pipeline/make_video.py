@@ -395,14 +395,41 @@ WRITE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["t
                                    "properties": {"clip": {"type": "integer"}, "text": {"type": "string"}}}}}}
 
 
+class NeedsReview(Exception):
+    pass
+
+
+def manual_picks(plan, wd):
+    """Plan carries hand-vetted picks [{clip_id, start_fraction, text, shows}] from review/<slug>/pool.json."""
+    slug = f"{plan['id']:03d}-{plan['slug']}"
+    pool = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "review", slug, "pool.json")))}
+    beats, picks, chosen = [], [], []
+    for p in plan["picks"]:
+        c = pool[p["clip_id"]]
+        picks.append((fetch_clip(c, os.path.join(wd, f"c_{c['id']}.mp4")), p.get("start_fraction", 0.15)))
+        beats.append({"text": p["text"], "shows": p.get("shows", "")}); chosen.append(c)
+    return beats, picks, chosen, {"title": plan["title"], "caption": plan.get("caption", "")}
+
+
 def footage_first(plan, wd, exclude):
     """Collect + vet clips, then write a voiceover that matches them. Returns (beats, picks, meta)."""
+    if plan.get("picks"):
+        return manual_picks(plan, wd)
     pool, paths = [], []
     per_q = max(3, 14 // max(1, len(plan["queries"])))
     for q in plan["queries"]:
         for c in pexels_candidates([q], exclude + [x["id"] for x in pool], n=per_q):
             pool.append(c); paths.append(fetch_clip(c, os.path.join(wd, f"c_{c['id']}.mp4")))
     if not pool: raise RuntimeError("no footage found")
+    if not os.environ.get("OPENAI_API_KEY") and not OFFLINE:
+        # no Astra: publish contact sheets for a human/Claude to vet, then stop
+        slug = f"{plan['id']:03d}-{plan['slug']}"
+        rd = os.path.join(ROOT, "review", slug); os.makedirs(rd, exist_ok=True)
+        for start in range(0, len(pool), 6):
+            contact_sheet(start, pool[start:start + 6], paths[start:start + 6],
+                          os.path.join(rd, f"sheet-{start:02d}.jpg"))
+        json.dump(pool, open(os.path.join(rd, "pool.json"), "w"), indent=1)
+        raise NeedsReview(f"contact sheets written to review/{slug}")
     vetted = []
     for start in range(0, len(pool), 6):  # sheets of 6 rows
         chunk, cpaths = pool[start:start + 6], paths[start:start + 6]
@@ -538,6 +565,8 @@ if __name__ == "__main__":
             continue
         try:
             make(p)
+        except NeedsReview as e:
+            log("REVIEW", slug, str(e))
         except Exception as e:
             failed += 1
             log("FAILED", slug, repr(e))

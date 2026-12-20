@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "TidyHaus bot"
           git config user.email "admin@tidyhaus.net"
-          git add videos results
+          git add videos results review
           git diff --cached --quiet && exit 0
           git commit -m "Render videos [skip ci]"
           git pull --rebase -q && git push
