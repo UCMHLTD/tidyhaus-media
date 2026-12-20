@@ -570,6 +570,111 @@ def make_story(plan, slug, wd):
             "script": plan["script"], "clips": [{"id": c} for c in plan["background"]]}
 
 
+# ---------------------------------------------------------------- would-you-rather mode
+RED, BLUE = (226, 61, 61), (45, 108, 223)
+
+
+def _fit(d, text, font_path, maxw, maxh, start=96):
+    size = start
+    while size > 40:
+        f = ImageFont.truetype(font_path, size)
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=f) <= maxw: cur = t
+            else: lines.append(cur); cur = w
+        lines.append(cur)
+        if len(lines) * size * 1.15 <= maxh: return f, lines
+        size -= 6
+    return f, lines
+
+
+def wyr_frame(red, blue, title, center=None, out=None, dim=None):
+    im = Image.new("RGB", (W, H), RED); d = ImageDraw.Draw(im)
+    d.rectangle([0, H // 2, W, H], fill=BLUE)
+    for i, (txt, y0) in enumerate(((red, 0), (blue, H // 2))):
+        f, lines = _fit(d, txt, FONT_BLACK, W - 200, H // 2 - 380)
+        lh = f.size * 1.15; y = y0 + H // 4 - lh * len(lines) / 2 + (60 if i == 0 else -20)
+        for ln in lines:
+            d.text((W / 2, y + lh / 2), ln, font=f, fill="white", anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0)); y += lh
+    tf = ImageFont.truetype(FONT_BLACK, 56)
+    d.rounded_rectangle([W/2 - d.textlength(title, font=tf)/2 - 34, 150, W/2 + d.textlength(title, font=tf)/2 + 34, 250],
+                        radius=50, fill="white")
+    d.text((W / 2, 200), title, font=tf, fill=(20, 20, 20), anchor="mm")
+    r = 120
+    d.ellipse([W/2 - r, H/2 - r, W/2 + r, H/2 + r], fill="white", outline=(20, 20, 20), width=8)
+    c = center or "OR"
+    d.text((W / 2, H / 2), c, font=ImageFont.truetype(FONT_BLACK, 110 if len(c) < 3 else 64),
+           fill=(20, 20, 20), anchor="mm")
+    if dim:
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        od.text((W / 2, H - 260), dim, font=ImageFont.truetype(FONT_BLACK, 64), fill="white", anchor="mm",
+                stroke_width=5, stroke_fill=(0, 0, 0))
+        im.paste(ov, (0, 0), ov)
+    im.save(out); return out
+
+
+def tone(path, dur, freq=880, vol=0.4):
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+        f"sine=frequency={freq}:duration={dur}", "-af", f"volume={vol},afade=t=out:st={max(0, dur-0.08)}:d=0.08",
+        "-ar", "44100", "-ac", "1", path])
+
+
+def silence(path, dur):
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=mono", "-t", f"{dur}", path])
+
+
+def make_wyr(plan, slug, wd):
+    title = plan.get("title_card", "WOULD YOU RATHER?")
+    vis, auds, script = [], [], []
+    def add(img, dur, audio):
+        vis.append((img, dur)); auds.append(audio)
+    # intro hook
+    intro_txt = plan["intro"]
+    a = os.path.join(wd, "intro.mp3"); voice(intro_txt, a); d0 = media_duration(a)
+    add(wyr_frame(plan["intro_red"], plan["intro_blue"], title, out=os.path.join(wd, "intro.png")), d0, a)
+    script.append(intro_txt)
+    for i, q in enumerate(plan["questions"]):
+        line = f"Would you rather {q['red']}... or {q['blue']}?"
+        a = os.path.join(wd, f"q{i}.mp3"); voice(line, a); dq = media_duration(a)
+        add(wyr_frame(q["red"], q["blue"], title, center="OR", out=os.path.join(wd, f"q{i}.png")), dq + 0.15, a)
+        for n in (3, 2, 1):
+            t = os.path.join(wd, f"t{i}{n}.wav"); tone(t, 0.12, 880 if n > 1 else 1320)
+            s = os.path.join(wd, f"t{i}{n}s.wav"); silence(s, 0.68)
+            ts = os.path.join(wd, f"t{i}{n}c.wav")
+            sh(["ffmpeg", "-loglevel", "error", "-y", "-i", t, "-i", s, "-filter_complex", "concat=n=2:v=0:a=1", ts])
+            add(wyr_frame(q["red"], q["blue"], title, center=str(n), out=os.path.join(wd, f"q{i}n{n}.png")), 0.8, ts)
+        script.append(line)
+    a = os.path.join(wd, "outro.mp3"); voice(plan["outro"], a)
+    add(wyr_frame(plan["intro_red"], plan["intro_blue"], title, center="?", dim="COMMENT YOUR PICKS 👇".replace(" 👇", ""),
+                  out=os.path.join(wd, "outro.png")), media_duration(a) + 0.4, a)
+    script.append(plan["outro"])
+    # video: stills with durations; audio: concatenated clips padded to each still's duration
+    lst = os.path.join(wd, "v.txt")
+    open(lst, "w").write("".join(f"file '{p}'\nduration {d:.3f}\n" for p, d in vis) + f"file '{vis[-1][0]}'\n")
+    padded = []
+    for k, ((p, d), au) in enumerate(zip(vis, auds)):
+        o = os.path.join(wd, f"pa{k:03d}.wav")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-i", au, "-af", f"aresample=44100,apad=whole_dur={d:.3f}",
+            "-ac", "1", "-t", f"{d:.3f}", o])
+        padded.append(o)
+    al = os.path.join(wd, "a.txt"); open(al, "w").write("".join(f"file '{p}'\n" for p in padded))
+    voice_track = os.path.join(wd, "voice.wav")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", al, voice_track])
+    total = sum(d for _, d in vis)
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
+    out = os.path.join(VIDEOS, f"{slug}.mp4"); tmp = out + ".tmp.mp4"
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", voice_track, "-i", bed,
+        "-filter_complex", f"[0:v]fps={FPS},format=yuv420p[v];[2:a]volume=0.10[m];"
+        f"[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out)
+    stp = os.path.join(VIDEOS, f"{slug}-strip.jpg"); strip(out, stp)
+    return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
+            "caption": plan.get("caption", ""), "script": " ".join(script), "clips": []}
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
@@ -577,7 +682,7 @@ def make(plan_path):
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
     if "beats" not in plan:
-        best = make_story(plan, slug, wd) if plan.get("mode") == "story" else make_footage_first(plan, slug, wd)
+        best = {"story": make_story, "wyr": make_wyr}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
         out = os.path.join(VIDEOS, f"{slug}.mp4")
         frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
         res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",
