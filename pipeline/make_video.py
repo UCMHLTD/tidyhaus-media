@@ -484,6 +484,85 @@ def make_footage_first(plan, slug, wd):
     return best
 
 
+# ---------------------------------------------------------------- storytime series mode
+def banner_png(series, part, out):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    f1 = ImageFont.truetype(FONT_BLACK, 74); f2 = ImageFont.truetype(FONT_BLACK, 58)
+    t1 = series.upper(); t2 = f"PART {part}"
+    w1 = d.textlength(t1, font=f1); w2 = d.textlength(t2, font=f2)
+    y = 230
+    d.rounded_rectangle([W/2 - w1/2 - 36, y, W/2 + w1/2 + 36, y + 108], radius=26, fill=(255, 255, 255, 240))
+    d.text((W/2, y + 54), t1, font=f1, fill=(20, 20, 20), anchor="mm")
+    d.rounded_rectangle([W/2 - w2/2 - 30, y + 128, W/2 + w2/2 + 30, y + 214], radius=22, fill=(245, 217, 102, 245))
+    d.text((W/2, y + 171), t2, font=f2, fill=(20, 20, 20), anchor="mm")
+    im.save(out)
+
+
+def background_clips(plan, wd):
+    """Background footage: clip ids from review pools (pb...), or generated clips (gen/...)."""
+    pools = {}
+    for f in glob.glob(os.path.join(ROOT, "review", "*", "pool.json")):
+        for c in json.load(open(f)): pools[c["id"]] = c
+    out = []
+    for cid in plan["background"]:
+        if cid.startswith("gen/"):
+            out.append(os.path.join(ROOT, cid))
+        else:
+            out.append(fetch_clip(pools[cid], os.path.join(wd, f"c_{cid}.mp4")))
+    return out
+
+
+def make_story(plan, slug, wd):
+    vo = os.path.join(wd, "vo.mp3")
+    words = voice(plan["script"], vo)
+    total = media_duration(vo) + 0.6
+    clips = background_clips(plan, wd)
+    seg_len = plan.get("cut_every", 4.5)
+    n = int(math.ceil(total / seg_len))
+    offsets = {c: 0.0 for c in clips}
+    segs = []
+    for k in range(n):
+        src = clips[k % len(clips)]
+        dur = min(seg_len, total - k * seg_len)
+        if dur <= 0.05: break
+        cd = media_duration(src)
+        ss = offsets[src] % max(0.1, cd - dur - 0.1) if cd > dur + 0.2 else 0
+        offsets[src] = ss + dur
+        seg = os.path.join(wd, f"seg{k:02d}.mp4")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-stream_loop", "-1", "-i", src,
+            "-t", f"{dur:.3f}", "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+            f"fps={FPS},eq=contrast=1.08:saturation=1.15,format=yuv420p", "-an", "-c:v", "libx264",
+            "-preset", "veryfast", "-crf", "19", "-r", str(FPS), seg])
+        segs.append(seg)
+    lst = os.path.join(wd, "segs.txt"); open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
+    joined = os.path.join(wd, "joined.mp4")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
+    ass = os.path.join(wd, "caps.ass"); write_ass(words, ass)
+    ban = os.path.join(wd, "banner.png"); banner_png(plan["series"], plan["part"], ban)
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
+    out = os.path.join(VIDEOS, f"{slug}.mp4"); tmp = out + ".tmp.mp4"
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-i", joined, "-i", ban, "-i", vo, "-i", bed,
+        "-filter_complex",
+        f"[0:v][1:v]overlay=0:0[b];[b]subtitles={ass}:fontsdir={os.path.dirname(FONT_BLACK)},format=yuv420p[v];"
+        f"[2:a]aresample=44100,apad=pad_dur=0.6[vo];[3:a]volume=0.10[m];"
+        f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out)
+    stp = os.path.join(VIDEOS, f"{slug}-strip.jpg"); strip(out, stp)
+    review = astra(REVIEW_SYS + " This is a part of a comedic storytime series told over satisfying "
+                   "pressure-washing footage: judge the story hook, comedy, cliffhanger and pacing; the footage "
+                   "does not need to match the words.",
+                   [f"Series: {plan['series']} part {plan['part']}\nScript: {plan['script']}\n"
+                    f"Caption: {plan.get('caption','')}\nDuration: {total:.1f}s", {"image": stp}],
+                   REVIEW_SCHEMA, "review")
+    return {"score": review["score"] if review else None, "review": review, "duration": round(total, 2),
+            "title": f"{plan['series']} part {plan['part']}",
+            "caption": (review or {}).get("improved_caption") or plan.get("caption", ""),
+            "script": plan["script"], "clips": [{"id": c} for c in plan["background"]]}
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
@@ -491,7 +570,7 @@ def make(plan_path):
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
     if "beats" not in plan:
-        best = make_footage_first(plan, slug, wd)
+        best = make_story(plan, slug, wd) if plan.get("mode") == "story" else make_footage_first(plan, slug, wd)
         out = os.path.join(VIDEOS, f"{slug}.mp4")
         frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
         res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",
