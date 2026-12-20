@@ -128,15 +128,16 @@ def pixabay_candidates(queries, exclude, n=6):
                                "safesearch": "true", "order": "popular"})
         r.raise_for_status()
         hits = r.json().get("hits", [])
+        seen_n = {str(x).removeprefix("pb") for x in seen}
         # vertical clips first, then the rest
         hits.sort(key=lambda h: 0 if h["videos"]["medium"].get("height", 0) > h["videos"]["medium"].get("width", 1) else 1)
         for h in hits:
-            if h["id"] in seen or h.get("duration", 0) < 4: continue
+            if str(h["id"]) in seen_n or h.get("duration", 0) < 4: continue
             v = h["videos"]
             f = next((v[k] for k in ("medium", "large", "small") if v.get(k, {}).get("url")
                       and min(v[k]["width"], v[k]["height"]) >= 640), None)
             if not f: continue
-            seen.add(h["id"])
+            seen_n.add(str(h["id"]))
             out.append({"id": f"pb{h['id']}", "duration": h["duration"], "q": q, "link": f["url"],
                         "portrait": f["height"] > f["width"], "credit": h.get("user", ""),
                         "url": h.get("pageURL", "")})
@@ -416,7 +417,7 @@ def footage_first(plan, wd, exclude):
     if plan.get("picks"):
         return manual_picks(plan, wd)
     pool, paths = [], []
-    per_q = max(3, 14 // max(1, len(plan["queries"])))
+    per_q = max(3, plan.get("pool", 14) // max(1, len(plan["queries"])))
     for q in plan["queries"]:
         for c in pexels_candidates([q], exclude + [x["id"] for x in pool], n=per_q):
             pool.append(c); paths.append(fetch_clip(c, os.path.join(wd, f"c_{c['id']}.mp4")))
