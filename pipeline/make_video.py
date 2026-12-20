@@ -574,8 +574,8 @@ def make_story(plan, slug, wd):
             if len((cur + " " + w_).strip()) > 14 and cur: lines.append(cur); cur = w_
             else: cur = (cur + " " + w_).strip()
         lines.append(cur); t = "\\N".join(lines)
-        ev = (f"Dialogue: 1,0:00:00.00,0:00:02.10,Title,,0,0,0,,{{\\pos({W//2},760)\\fad(0,250)"
-              f"\\fscx20\\fscy20\\t(0,220,\\fscx112\\fscy112)\\t(220,340,\\fscx100\\fscy100)}}{t}\n")
+        ev = (f"Dialogue: 1,0:00:00.00,0:00:02.40,Title,,0,0,0,,{{\\pos({W//2},760)\\fad(0,250)"
+              f"\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{t}\n")
         txt = open(ass).read().replace("[Events]", "[Events]", 1)
         txt = txt.replace("Style: Cap,", "Style: Title,Inter Display Black,118,&H0040D6FF,&H0040D6FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,9,4,5,70,70,0\nStyle: Cap,", 1)
         open(ass, "w").write(txt + ev)
