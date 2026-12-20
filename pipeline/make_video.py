@@ -89,7 +89,7 @@ def media_duration(p):
 
 
 # ---------------------------------------------------------------- footage
-def pexels_candidates(queries, exclude, n=4):
+def pexels_candidates(queries, exclude, n=6):
     if OFFLINE:
         return [{"id": f"test{abs(hash(q)) % 10000}{i}", "duration": 12, "q": q, "link": None,
                  "credit": "test", "url": ""} for i, q in enumerate((queries * 4)[:n])]
@@ -120,7 +120,7 @@ def pexels_candidates(queries, exclude, n=4):
     return out
 
 
-def pixabay_candidates(queries, exclude, n=4):
+def pixabay_candidates(queries, exclude, n=6):
     out, seen = [], set(exclude)
     for q in queries:
         r = http().get("https://pixabay.com/api/videos/", timeout=60,
