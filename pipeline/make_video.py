@@ -887,7 +887,12 @@ def make_animated(plan, slug, wd):
     out = os.path.join(VIDEOS, f"{slug}.mp4")
     bed = os.path.join(wd, "bed.wav"); music_bed(bed, 240)
     fn = anim.wyr_video if plan["mode"] == "wyr" else anim.quiz_video
-    total = fn(plan, wd, voice, media_duration, out, bed)
+    global VOICE
+    old = VOICE; VOICE = plan.get("voice", "nPczCjzI2devNBz1zQrb")  # Brian for games
+    try:
+        total = fn(plan, wd, voice, media_duration, out, bed)
+    finally:
+        VOICE = old
     strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
     return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
             "caption": plan.get("caption", ""), "script": "", "clips": []}
