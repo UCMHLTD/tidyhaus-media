@@ -484,6 +484,14 @@ def make_footage_first(plan, slug, wd):
     return best
 
 
+
+def _endcard(plan, out):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import endcard
+    part = plan.get("part")
+    nxt = plan.get("next") or (f"FOR PART {int(part) + 1}" if str(part).isdigit() else "FOR THE NEXT PART")
+    endcard.add_endcard(out, "LIKE + FOLLOW", nxt)
+
 # ---------------------------------------------------------------- storytime series mode
 def banner_png(series, part, out):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -582,6 +590,7 @@ def make_story(plan, slug, wd):
         "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast",
         "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
     os.replace(tmp, out)
+    _endcard(plan, out)
     stp = os.path.join(VIDEOS, f"{slug}-strip.jpg"); strip(out, stp)
     review = astra(REVIEW_SYS + " This is a part of a comedic storytime series told over satisfying "
                    "pressure-washing footage: judge the story hook, comedy, cliffhanger and pacing; the footage "
@@ -780,6 +789,7 @@ def make_chat(plan, slug, wd):
         "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
     os.replace(tmp, out)
+    _endcard(plan, out)
     strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
     return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
             "caption": plan.get("caption", ""), "script": " | ".join(f"{m['from']}: {m['text']}" for m in plan["messages"]),
