@@ -64,7 +64,7 @@ def voice(text, out_mp3):
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
         json={"text": text, "model_id": os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2"),
               "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35,
-                                 "use_speaker_boost": True}},
+                                 "use_speaker_boost": True, "speed": float(os.environ.get("VOICE_SPEED", "1.0"))}},
         timeout=120)
     r.raise_for_status()
     j = r.json()
@@ -514,11 +514,18 @@ def background_clips(plan, wd):
 
 
 def make_story(plan, slug, wd):
+    raw = os.path.join(wd, "vo_raw.mp3")
+    os.environ["VOICE_SPEED"] = str(plan.get("voice_speed", 1.15))
+    words = voice(plan["script"], raw)
+    os.environ.pop("VOICE_SPEED", None)
+    tempo = plan.get("tempo", 1.12)
     vo = os.path.join(wd, "vo.mp3")
-    words = voice(plan["script"], vo)
-    total = media_duration(vo) + 0.6
+    # speed up + trim long pauses, keeping word timings in step
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", f"atempo={tempo}", vo])
+    words = [(w, a / tempo, b / tempo) for w, a, b in words]
+    total = media_duration(vo) + 0.4
     clips = background_clips(plan, wd)
-    seg_len = plan.get("cut_every", 4.5)
+    seg_len = plan.get("cut_every", 2.2)
     n = int(math.ceil(total / seg_len))
     offsets = {c: 0.0 for c in clips}
     segs = []

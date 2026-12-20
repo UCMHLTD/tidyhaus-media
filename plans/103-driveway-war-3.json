@@ -11,5 +11,7 @@
   "pb3555",
   "pb5644"
  ],
- "cut_every": 4.5
+ "cut_every": 2.2,
+ "voice_speed": 1.15,
+ "tempo": 1.12
 }
