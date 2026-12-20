@@ -1,0 +1,54 @@
+{
+ "id": 402,
+ "slug": "cleaning-quiz-2",
+ "mode": "quiz",
+ "title": "Cleaning quiz 2",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Round two. Most people fail question three.",
+ "intro_card": "Most people fail question 3",
+ "questions": [
+  {
+   "q": "Best way to remove candle wax from fabric?",
+   "options": [
+    "Scrape it while hot",
+    "Freeze it, then scrape",
+    "Rub in soap"
+   ],
+   "answer": 1,
+   "why": "Cold wax goes brittle, so it pops off in flakes."
+  },
+  {
+   "q": "What should you never put in a dishwasher?",
+   "options": [
+    "Glass tumblers",
+    "Sharp kitchen knives",
+    "Plastic tubs"
+   ],
+   "answer": 1,
+   "why": "The heat and knocking dulls the blades."
+  },
+  {
+   "q": "What gets chewing gum off clothes?",
+   "options": [
+    "Ice",
+    "Hot water",
+    "Bleach"
+   ],
+   "answer": 0,
+   "why": "Ice hardens the gum so you can peel it away."
+  },
+  {
+   "q": "Where's the dirtiest spot in most kitchens?",
+   "options": [
+    "The bin lid",
+    "The sink sponge",
+    "The floor"
+   ],
+   "answer": 1,
+   "why": "Warm, damp and full of food, so bacteria love it."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Round 2. How many did you get? Comment your score down below \ud83d\udc47 #cleaningtips #quiz #ukhome #cleantok"
+}

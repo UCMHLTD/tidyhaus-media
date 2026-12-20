@@ -1,0 +1,38 @@
+{
+ "id": 202,
+ "slug": "wyr-cleaning-2",
+ "mode": "wyr",
+ "title": "Would you rather: cleaning edition 2",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, cleaning edition, part two. No skipping.",
+ "intro_red": "CLEANING EDITION 2",
+ "intro_blue": "NO SKIPPING",
+ "questions": [
+  {
+   "red": "clean up after a house party",
+   "blue": "clean up after a toddler's birthday"
+  },
+  {
+   "red": "hoover every day forever",
+   "blue": "mop every day forever"
+  },
+  {
+   "red": "find a spider in the shower",
+   "blue": "find hair in the drain"
+  },
+  {
+   "red": "never smell bleach again",
+   "blue": "never smell fresh laundry again"
+  },
+  {
+   "red": "clean your fridge every week",
+   "blue": "defrost your freezer every month"
+  },
+  {
+   "red": "have a cleaner who's always late",
+   "blue": "a cleaner who reorganises everything"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Cleaning edition part 2 \ud83d\udd34\ud83d\udd35 Comment your picks down below \ud83d\udc47 #wouldyourather #cleaning #ukhome #cleantok"
+}
