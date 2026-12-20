@@ -364,12 +364,119 @@ def strip(mp4, out, n=6):
     s.save(out, quality=82)
 
 
+# ---------------------------------------------------------------- footage-first mode
+VET_SYS = ("You vet stock clips for TidyHaus, a faceless UK 'oddly satisfying cleaning' TikTok account. Each "
+           "contact-sheet row (#0, #1, ...) is 4 frames across one clip. For EVERY row say exactly what is "
+           "happening and whether it is genuinely satisfying cleaning: visible dirt, grime, stains or mess being "
+           "removed or tidied (scrubbing, pressure washing, wiping, squeegee, foam, vacuum lines, before→after). "
+           "Reject: hand washing, people posing or smiling at camera, faces, abstract bubbles/water, generic "
+           "rooms, products sitting still, text overlays, blur, darkness. satisfying_score 1-10 (10 = would stop "
+           "the scroll). start_fraction 0-0.8 = where the best action starts.")
+VET_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["clips"],
+              "properties": {"clips": {"type": "array", "items": {
+                  "type": "object", "additionalProperties": False,
+                  "required": ["row", "shows", "is_cleaning", "satisfying_score", "start_fraction"],
+                  "properties": {"row": {"type": "integer"}, "shows": {"type": "string"},
+                                 "is_cleaning": {"type": "boolean"}, "satisfying_score": {"type": "number"},
+                                 "start_fraction": {"type": "number"}}}}}}
+WRITE_SYS = ("You write voiceovers for TidyHaus, a faceless UK oddly-satisfying cleaning TikTok. You get the "
+             "clips in order with what each shows. Write ONE short spoken line per clip (4-9 words) that "
+             "describes exactly what is on screen in that clip, nothing else. Line 1 is the hook: a curiosity "
+             "or bold line that stops the scroll and matches clip 1. Last line: soft CTA like 'Follow for a "
+             "satisfying reset every day.' British English, warm and punchy, no claims about products, "
+             "no brand names, no made-up facts. You may reorder clips for the best story (hook first, "
+             "best reveal near the end). Also give a TikTok title (max 50 chars) and caption (max 150 chars, "
+             "3-5 hashtags incl. #ukhome #satisfyingcleaning).")
+WRITE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["title", "caption", "lines"],
+                "properties": {"title": {"type": "string"}, "caption": {"type": "string"},
+                               "lines": {"type": "array", "items": {
+                                   "type": "object", "additionalProperties": False,
+                                   "required": ["clip", "text"],
+                                   "properties": {"clip": {"type": "integer"}, "text": {"type": "string"}}}}}}
+
+
+def footage_first(plan, wd, exclude):
+    """Collect + vet clips, then write a voiceover that matches them. Returns (beats, picks, meta)."""
+    pool, paths = [], []
+    per_q = max(3, 14 // max(1, len(plan["queries"])))
+    for q in plan["queries"]:
+        for c in pexels_candidates([q], exclude + [x["id"] for x in pool], n=per_q):
+            pool.append(c); paths.append(fetch_clip(c, os.path.join(wd, f"c_{c['id']}.mp4")))
+    if not pool: raise RuntimeError("no footage found")
+    vetted = []
+    for start in range(0, len(pool), 6):  # sheets of 6 rows
+        chunk, cpaths = pool[start:start + 6], paths[start:start + 6]
+        sheet = contact_sheet(start, chunk, cpaths, os.path.join(wd, f"vet{start}.jpg"))
+        v = astra(VET_SYS, ["Rows in this sheet:", {"image": sheet}], VET_SCHEMA, "vet")
+        if v is None: raise RuntimeError("Astra is required for footage-first videos (OPENAI_API_KEY)")
+        for r in v["clips"]:
+            k = start + r["row"]
+            if 0 <= r["row"] < len(chunk) and r["is_cleaning"] and r["satisfying_score"] >= 6:
+                vetted.append({**r, "i": k})
+    vetted.sort(key=lambda r: -r["satisfying_score"])
+    want = plan.get("clips", 6)
+    vetted = vetted[:want]
+    log("vetted", len(vetted), "of", len(pool))
+    if len(vetted) < 4: raise RuntimeError(f"only {len(vetted)} usable cleaning clips")
+    desc = "\n".join(f"Clip {n}: {r['shows']}" for n, r in enumerate(vetted))
+    w = astra(WRITE_SYS, [f"Theme: {plan['title']}\n{desc}"], WRITE_SCHEMA, "script")
+    if w is None: raise RuntimeError("Astra script step failed")
+    beats, picks, used = [], [], []
+    for ln in w["lines"]:
+        if not (0 <= ln["clip"] < len(vetted)) or ln["clip"] in used: continue
+        r = vetted[ln["clip"]]; used.append(ln["clip"])
+        beats.append({"text": ln["text"].strip(), "shows": r["shows"]})
+        picks.append((paths[r["i"]], r["start_fraction"]))
+    chosen = [pool[vetted[u]["i"]] for u in used]
+    return beats, picks, chosen, w
+
+
+def make_footage_first(plan, slug, wd):
+    exclude, best = [], None
+    for attempt in range(2):
+        beats, picks, chosen, w = footage_first(plan, wd, exclude)
+        plan2 = {**plan, "beats": beats, "title": w["title"]}
+        script = " ".join(b["text"] for b in beats)
+        vo = os.path.join(wd, f"vo{attempt}.mp3")
+        words = voice(script, vo)
+        out = os.path.join(VIDEOS, f"{slug}.mp4")
+        total = render(plan2, words, vo, picks, wd, out)
+        stp = os.path.join(VIDEOS, f"{slug}-strip.jpg"); strip(out, stp)
+        shown = "\n".join(f"{i+1}. says \"{b['text']}\" over: {b['shows']}" for i, b in enumerate(beats))
+        review = astra(REVIEW_SYS + " Also fail it if any line does not match its footage.",
+                       [f"Title: {w['title']}\nBeats:\n{shown}\nCaption: {w['caption']}\nDuration: {total:.1f}s",
+                        {"image": stp}], REVIEW_SCHEMA, "review")
+        score = review["score"] if review else None
+        log("attempt", attempt, "score", score)
+        best = {"score": score, "review": review, "clips": chosen, "duration": round(total, 2),
+                "title": w["title"], "caption": (review or {}).get("improved_caption") or w["caption"],
+                "script": script}
+        if score is None or score >= PASS_SCORE: break
+        exclude += [c["id"] for c in chosen]
+    return best
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
     slug = f"{plan['id']:03d}-{plan['slug']}"
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
+    if "beats" not in plan:
+        best = make_footage_first(plan, slug, wd)
+        out = os.path.join(VIDEOS, f"{slug}.mp4")
+        frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
+        res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",
+               "strip": f"videos/{slug}-strip.jpg", "caption": best["caption"], "script": best["script"],
+               "score": best["score"], "feedback": (best["review"] or {}).get("feedback"),
+               "duration": best["duration"], "product": plan.get("product", ""),
+               "credits": [{"clip_id": c["id"], "by": c.get("credit"), "url": c.get("url")} for c in best["clips"]],
+               "status": "passed" if (best["score"] is not None and best["score"] >= PASS_SCORE) else "failed"}
+        os.makedirs(RESULTS, exist_ok=True)
+        json.dump(res, open(os.path.join(RESULTS, f"{slug}.json"), "w"), indent=1)
+        shutil.rmtree(wd, ignore_errors=True)
+        log("done", slug, res["status"], res["score"])
+        return res
     vo = os.path.join(wd, "vo.mp3")
     script = " ".join(b["text"] for b in plan["beats"])
     words = voice(script, vo)
