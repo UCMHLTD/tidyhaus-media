@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""TidyHaus video pipeline.
+
+For every plan in plans/*.json without a result in results/, it:
+  1. voices the script with ElevenLabs (word timings included),
+  2. finds real cleaning footage on Pexels for each beat,
+  3. has GPT-6.3 Astra pick the best clip for each beat from contact sheets,
+  4. renders a 1080x1920 TikTok video: footage cut to the voice, bold word captions,
+     quiet music bed,
+  5. has Astra score the finished cut (frame strip + transcript); under PASS_SCORE it
+     re-cuts once with fresh clips,
+  6. writes videos/<id>-<slug>.mp4, -strip.jpg, -cover.jpg and results/<slug>.json.
+
+Env: PEXELS_API_KEY, ELEVENLABS_API_KEY, OPENAI_API_KEY (Astra optional: falls back to
+first-candidate picks and no score). OFFLINE=1 uses fake voice + test footage.
+"""
+import base64, glob, json, math, os, re, shutil, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLANS, RESULTS, VIDEOS = (os.path.join(ROOT, d) for d in ("plans", "results", "videos"))
+WORK = os.path.join(ROOT, "pipeline", "work")
+FONT_BLACK = os.path.join(ROOT, "pipeline", "fonts", "InterDisplay-Black.otf")
+FONT_BOLD = os.path.join(ROOT, "pipeline", "fonts", "InterDisplay-Bold.otf")
+W, H, FPS = 1080, 1920, 30
+OFFLINE = os.environ.get("OFFLINE") == "1"
+ASTRA = os.environ.get("ASTRA_MODEL", "gpt-6.3-astra")
+VOICE = os.environ.get("ELEVEN_VOICE_ID", "Xb7hH8MSUJpSbSDYk0k2")  # "Alice", British
+PASS_SCORE = float(os.environ.get("PASS_SCORE", "7"))
+SESSION = None
+
+
+def http():
+    global SESSION
+    if SESSION is None:
+        import requests
+        SESSION = requests.Session()
+    return SESSION
+
+
+def sh(cmd):
+    subprocess.run(cmd, check=True)
+
+
+def log(*a):
+    print("[pipeline]", *a, flush=True)
+
+
+# ---------------------------------------------------------------- voice
+def voice(text, out_mp3):
+    """Returns list of (word, start, end)."""
+    if OFFLINE:
+        words = text.split()
+        dur = 0.36 * len(words) + 0.6
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+            f"sine=frequency=180:duration={dur}", "-af", "volume=0.05", out_mp3])
+        t, res = 0.3, []
+        for w in words:
+            res.append((w, t, t + 0.3)); t += 0.36
+        return res
+    r = http().post(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps",
+        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+        json={"text": text, "model_id": os.environ.get("ELEVEN_MODEL", "eleven_multilingual_v2"),
+              "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35,
+                                 "use_speaker_boost": True}},
+        timeout=120)
+    r.raise_for_status()
+    j = r.json()
+    open(out_mp3, "wb").write(base64.b64decode(j["audio_base64"]))
+    al = j.get("alignment") or j.get("normalized_alignment")
+    chars, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+    res, cur, cs = [], "", None
+    for c, s, e in zip(chars, st, en):
+        if c.isspace():
+            if cur: res.append((cur, cs, pe)); cur = ""
+            continue
+        if not cur: cs = s
+        cur += c; pe = e
+    if cur: res.append((cur, cs, pe))
+    return res
+
+
+def media_duration(p):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out)
+
+
+# ---------------------------------------------------------------- footage
+def pexels_candidates(queries, exclude, n=4):
+    if OFFLINE:
+        return [{"id": f"test{abs(hash(q)) % 10000}{i}", "duration": 12, "q": q, "link": None,
+                 "credit": "test", "url": ""} for i, q in enumerate((queries * 4)[:n])]
+    if os.environ.get("PIXABAY_API_KEY"):
+        return pixabay_candidates(queries, exclude, n)
+    out, seen = [], set(exclude)
+    for q in queries:
+        for orient in ("portrait", None):
+            params = {"query": q, "per_page": 15, "size": "medium"}
+            if orient: params["orientation"] = orient
+            r = http().get("https://api.pexels.com/videos/search", params=params,
+                           headers={"Authorization": os.environ["PEXELS_API_KEY"]}, timeout=60)
+            r.raise_for_status()
+            for v in r.json().get("videos", []):
+                if v["id"] in seen or v.get("duration", 0) < 4: continue
+                files = [f for f in v["video_files"] if f.get("file_type") == "video/mp4" and f.get("width")]
+                if not files: continue
+                # smallest file that is still at least 720 on its short side
+                files.sort(key=lambda f: f["width"] * f["height"])
+                good = [f for f in files if min(f["width"], f["height"]) >= 720] or files[-1:]
+                f = good[0]
+                seen.add(v["id"])
+                out.append({"id": v["id"], "duration": v["duration"], "q": q, "link": f["link"],
+                            "portrait": f["height"] > f["width"], "credit": v.get("user", {}).get("name", ""),
+                            "url": v.get("url", "")})
+                if len(out) >= n: return out
+            if len(out) >= n: return out
+    return out
+
+
+def pixabay_candidates(queries, exclude, n=4):
+    out, seen = [], set(exclude)
+    for q in queries:
+        r = http().get("https://pixabay.com/api/videos/", timeout=60,
+                       params={"key": os.environ["PIXABAY_API_KEY"], "q": q[:100], "per_page": 30,
+                               "safesearch": "true", "order": "popular"})
+        r.raise_for_status()
+        hits = r.json().get("hits", [])
+        # vertical clips first, then the rest
+        hits.sort(key=lambda h: 0 if h["videos"]["medium"].get("height", 0) > h["videos"]["medium"].get("width", 1) else 1)
+        for h in hits:
+            if h["id"] in seen or h.get("duration", 0) < 4: continue
+            v = h["videos"]
+            f = next((v[k] for k in ("medium", "large", "small") if v.get(k, {}).get("url")
+                      and min(v[k]["width"], v[k]["height"]) >= 640), None)
+            if not f: continue
+            seen.add(h["id"])
+            out.append({"id": f"pb{h['id']}", "duration": h["duration"], "q": q, "link": f["url"],
+                        "portrait": f["height"] > f["width"], "credit": h.get("user", ""),
+                        "url": h.get("pageURL", "")})
+            if len(out) >= n: return out
+    return out
+
+
+def fetch_clip(c, dest):
+    if os.path.exists(dest): return dest
+    if OFFLINE:
+        hue = (abs(hash(str(c["id"]))) % 360)
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+            f"testsrc2=size=720x1280:rate=30:duration=12,hue=h={hue}", "-c:v", "libx264", "-preset", "ultrafast",
+            dest])
+        return dest
+    with http().get(c["link"], stream=True, timeout=180) as r:
+        r.raise_for_status()
+        with open(dest + ".part", "wb") as f:
+            for chunk in r.iter_content(1 << 20): f.write(chunk)
+    os.replace(dest + ".part", dest)
+    return dest
+
+
+def frame_at(src, t, w=240):
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1",
+                        "-vf", f"scale={w}:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "-"],
+                       capture_output=True)
+    from io import BytesIO
+    return Image.open(BytesIO(p.stdout)).convert("RGB")
+
+
+def contact_sheet(beat_idx, cands, paths, out):
+    """One row per candidate: 4 frames across its length, labelled."""
+    rows = []
+    for k, (c, p) in enumerate(zip(cands, paths)):
+        d = max(1.0, media_duration(p))
+        frames = [frame_at(p, d * f) for f in (0.1, 0.35, 0.6, 0.85)]
+        fh = max(f.height for f in frames)
+        row = Image.new("RGB", (240 * 4 + 90, fh), (20, 20, 20))
+        ImageDraw.Draw(row).text((20, fh // 2 - 30), f"#{k}", font=ImageFont.truetype(FONT_BLACK, 48), fill="white")
+        for i, f in enumerate(frames): row.paste(f, (90 + 240 * i, 0))
+        rows.append(row)
+    sheet = Image.new("RGB", (rows[0].width, sum(r.height for r in rows) + 8 * len(rows)), (0, 0, 0))
+    y = 0
+    for r in rows: sheet.paste(r, (0, y)); y += r.height + 8
+    sheet.thumbnail((1100, 1800))
+    sheet.save(out, quality=80)
+    return out
+
+
+# ---------------------------------------------------------------- Astra
+def astra(system, parts, schema, name):
+    if OFFLINE or not os.environ.get("OPENAI_API_KEY"):
+        return None
+    content = []
+    for p in parts:
+        if isinstance(p, str): content.append({"type": "input_text", "text": p})
+        else:
+            b64 = base64.b64encode(open(p["image"], "rb").read()).decode()
+            content.append({"type": "input_image", "image_url": f"data:image/jpeg;base64,{b64}"})
+    body = {"model": ASTRA,
+            "input": [{"role": "system", "content": [{"type": "input_text", "text": system}]},
+                      {"role": "user", "content": content}],
+            "text": {"format": {"type": "json_schema", "name": name, "schema": schema, "strict": True}}}
+    r = http().post("https://api.openai.com/v1/responses", json=body, timeout=300,
+                    headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"})
+    if r.status_code >= 400:
+        log("Astra error", r.status_code, r.text[:500]); return None
+    j = r.json()
+    for item in j.get("output", []):
+        if item.get("type") == "message":
+            for c in item.get("content", []):
+                if c.get("type") == "output_text":
+                    return json.loads(c["text"])
+    return None
+
+
+DIRECT_SYS = ("You are the editor for TidyHaus, a faceless UK cleaning/organising TikTok account. For each beat of "
+              "the voiceover you get a contact sheet of candidate stock clips (#0, #1, ...; each row is 4 frames "
+              "across the clip). Pick the clip that best SHOWS what that line says, favouring oddly satisfying, "
+              "close-up, high-contrast cleaning action (dirt being removed, before→after, smooth wipes, "
+              "organising snaps into place). Avoid people's faces, logos, text overlays, dark or blurry clips, "
+              "and repeating the same look twice in a row. start_fraction is where in the clip (0-0.8) to start "
+              "so the best action is on screen.")
+DIRECT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["picks"],
+                 "properties": {"picks": {"type": "array", "items": {
+                     "type": "object", "additionalProperties": False,
+                     "required": ["beat", "clip", "start_fraction", "why"],
+                     "properties": {"beat": {"type": "integer"}, "clip": {"type": "integer"},
+                                    "start_fraction": {"type": "number"}, "why": {"type": "string"}}}}}}
+REVIEW_SYS = ("You are the quality gate for TidyHaus, a faceless UK cleaning/organising TikTok account building "
+              "followers before earning TikTok Shop affiliate commission. Score the finished short 1-10 from its "
+              "frame strip (left to right = start to end) and voiceover transcript. Weighting: hook in the first "
+              "2 seconds 30%; satisfying, real, clearly shown cleaning/organising visuals that match the words "
+              "25%; pacing and caption readability 20%; originality / not spammy 15%; caption + hashtags 10%. "
+              "Fail misleading claims. 7+ = post. Always return an improved TikTok caption (max 150 chars, "
+              "British English, soft CTA such as 'follow for daily resets', 3-5 hashtags incl. #ukhome).")
+REVIEW_SCHEMA = {"type": "object", "additionalProperties": False,
+                 "required": ["score", "hook", "visuals", "feedback", "improved_caption"],
+                 "properties": {"score": {"type": "number"}, "hook": {"type": "string"},
+                                "visuals": {"type": "string"}, "feedback": {"type": "string"},
+                                "improved_caption": {"type": "string"}}}
+
+
+# ---------------------------------------------------------------- captions
+def ass_time(t):
+    t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def write_ass(words, out, accent="&H0066D9F5"):
+    """2-3 word chunks, current word highlighted, pop-in."""
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,5,80,80,0
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines, chunk = [], []
+    for w in words:
+        chunk.append(w)
+        if len(chunk) == 3 or re.search(r"[.,!?…:]$", w[0]) or (len(chunk) == 2 and len(w[0]) > 8):
+            lines.append(chunk); chunk = []
+    if chunk: lines.append(chunk)
+    ev = []
+    for li, ch in enumerate(lines):
+        nxt = lines[li + 1][0][1] if li + 1 < len(lines) else ch[-1][2] + 0.4
+        for wi, w in enumerate(ch):
+            st = w[1]
+            en = ch[wi + 1][1] if wi + 1 < len(ch) else nxt
+            parts = []
+            for k, x in enumerate(ch):
+                txt = re.sub(r"[{}\\]", "", x[0]).upper()
+                parts.append(("{\\c" + accent + "}" + txt + "{\\c&H00FFFFFF&}") if k == wi else txt)
+            pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if wi == 0 else ""
+            ev.append(f"Dialogue: 0,{ass_time(st)},{ass_time(en)},Cap,,0,0,0,,{{\\pos({W//2},1180)}}{pop}{' '.join(parts)}")
+    open(out, "w").write(head + "\n".join(ev) + "\n")
+
+
+def music_bed(path, dur):
+    sr = 44100; n = int(sr * dur); t = np.arange(n) / sr
+    chords = [[261.63, 329.63, 392.0], [220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
+    beat = 60 / 100; out = np.zeros(n)
+    for b in range(int(dur / (beat / 2)) + 1):
+        st = b * beat / 2; i0 = int(st * sr)
+        if i0 >= n: break
+        ch = chords[int(st / (beat * 4)) % 4]; note = ch[[0, 2, 1, 2][b % 4]] * 2
+        L = min(int(sr * 0.5), n - i0); tt = np.arange(L) / sr
+        out[i0:i0 + L] += 0.12 * np.exp(-tt * 7) * np.sin(2 * math.pi * note * tt)
+    for b in range(int(dur / beat) + 1):
+        i0 = int(b * beat * sr); L = min(int(sr * 0.2), n - i0)
+        if L <= 0: break
+        tt = np.arange(L) / sr
+        out[i0:i0 + L] += 0.3 * np.exp(-tt * 20) * np.sin(2 * math.pi * (50 + 50 * np.exp(-tt * 30)) * tt)
+    out *= np.minimum(1, np.minimum(t / 0.2, (dur - t) / 0.6))
+    out = out / max(1e-9, np.abs(out).max()) * 0.5
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+
+# ---------------------------------------------------------------- render
+def beat_spans(plan, words, total):
+    """Map each beat's text onto the spoken words -> (start, end)."""
+    spans, i = [], 0
+    for bi, b in enumerate(plan["beats"]):
+        n = len(b["text"].split())
+        seg = words[i:i + n] or words[-1:]
+        st = 0.0 if bi == 0 else seg[0][1]
+        spans.append([st, None]); i += n
+    for k in range(len(spans)):
+        spans[k][1] = spans[k + 1][0] if k + 1 < len(spans) else total
+    return spans
+
+
+def render(plan, words, vo_mp3, picks, wd, out_mp4):
+    total = media_duration(vo_mp3) + 0.5
+    spans = beat_spans(plan, words, total)
+    segs = []
+    for k, ((st, en), (clip_path, start_frac)) in enumerate(zip(spans, picks)):
+        dur = max(0.6, en - st)
+        cd = media_duration(clip_path)
+        ss = min(max(0.0, start_frac) * cd, max(0.0, cd - dur - 0.1))
+        rate = 1.0
+        if cd < dur + 0.1:  # stretch short clips a touch rather than freeze
+            rate = max(0.6, cd / (dur + 0.1)); ss = 0
+        seg = os.path.join(wd, f"seg{k:02d}.mp4")
+        zoom = "1.0+0.04*t/%.2f" % dur
+        vf = (f"setpts={1/rate:.4f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              f"scale=iw*({zoom}):ih*({zoom}):eval=frame,crop={W}:{H},fps={FPS},"
+              f"eq=contrast=1.06:saturation=1.12,format=yuv420p")
+        sh(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-i", clip_path, "-t", f"{dur:.3f}",
+            "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-r", str(FPS), seg])
+        segs.append(seg)
+    lst = os.path.join(wd, "segs.txt")
+    open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
+    joined = os.path.join(wd, "joined.mp4")
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined])
+    ass = os.path.join(wd, "caps.ass"); write_ass(words, ass)
+    bed = os.path.join(wd, "bed.wav"); music_bed(bed, total)
+    fontsdir = os.path.dirname(FONT_BLACK)
+    tmp = out_mp4 + ".tmp.mp4"
+    sh(["ffmpeg", "-loglevel", "error", "-y", "-i", joined, "-i", vo_mp3, "-i", bed,
+        "-filter_complex",
+        f"[0:v]subtitles={ass}:fontsdir={fontsdir},format=yuv420p[v];"
+        f"[1:a]aresample=44100,apad=pad_dur=0.5[vo];[2:a]volume=0.13[m];"
+        f"[vo][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", tmp])
+    os.replace(tmp, out_mp4)
+    return total
+
+
+def strip(mp4, out, n=6):
+    d = media_duration(mp4)
+    frames = [frame_at(mp4, d * (i + 0.5) / n, 300) for i in range(n)]
+    s = Image.new("RGB", (300 * n, frames[0].height))
+    for i, f in enumerate(frames): s.paste(f, (300 * i, 0))
+    s.save(out, quality=82)
+
+
+# ---------------------------------------------------------------- main
+def make(plan_path):
+    plan = json.load(open(plan_path))
+    slug = f"{plan['id']:03d}-{plan['slug']}"
+    wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
+    log("plan", slug)
+    vo = os.path.join(wd, "vo.mp3")
+    script = " ".join(b["text"] for b in plan["beats"])
+    words = voice(script, vo)
+    used, best = [], None
+    for attempt in range(2):
+        cands_per_beat, paths_per_beat, sheets = [], [], []
+        for bi, b in enumerate(plan["beats"]):
+            cands = pexels_candidates(b["queries"], used)
+            if not cands: raise RuntimeError(f"no footage for beat {bi}: {b['queries']}")
+            paths = [fetch_clip(c, os.path.join(wd, f"c_{c['id']}.mp4")) for c in cands]
+            cands_per_beat.append(cands); paths_per_beat.append(paths)
+            sheets.append(contact_sheet(bi, cands, paths, os.path.join(wd, f"sheet{bi}.jpg")))
+        parts = [f"Video: {plan['title']}\nBeats:"]
+        for bi, b in enumerate(plan["beats"]):
+            parts.append(f"Beat {bi}: \"{b['text']}\" — candidates below")
+            parts.append({"image": sheets[bi]})
+        direction = astra(DIRECT_SYS, parts, DIRECT_SCHEMA, "clip_picks")
+        picks, chosen = [], []
+        by_beat = {p["beat"]: p for p in (direction or {}).get("picks", [])}
+        for bi in range(len(plan["beats"])):
+            p = by_beat.get(bi, {"clip": 0, "start_fraction": 0.15})
+            k = min(max(0, p["clip"]), len(paths_per_beat[bi]) - 1)
+            picks.append((paths_per_beat[bi][k], p["start_fraction"]))
+            chosen.append(cands_per_beat[bi][k])
+        out = os.path.join(VIDEOS, f"{slug}.mp4")
+        total = render(plan, words, vo, picks, wd, out)
+        stp = os.path.join(VIDEOS, f"{slug}-strip.jpg"); strip(out, stp)
+        review = astra(REVIEW_SYS, [f"Title: {plan['title']}\nVoiceover: {script}\nCurrent caption: "
+                                    f"{plan.get('caption','')}\nDuration: {total:.1f}s", {"image": stp}],
+                       REVIEW_SCHEMA, "review")
+        score = review["score"] if review else None
+        log("attempt", attempt, "score", score)
+        best = {"score": score, "review": review, "clips": chosen, "duration": round(total, 2)}
+        if score is None or score >= PASS_SCORE: break
+        used += [c["id"] for c in chosen]
+    frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
+    res = {"id": plan["id"], "slug": slug, "title": plan["title"],
+           "video": f"videos/{slug}.mp4", "strip": f"videos/{slug}-strip.jpg",
+           "caption": (best["review"] or {}).get("improved_caption") or plan.get("caption", ""),
+           "score": best["score"], "feedback": (best["review"] or {}).get("feedback"),
+           "duration": best["duration"], "product": plan.get("product", ""),
+           "credits": [{"clip_id": c["id"], "by": c.get("credit"), "url": c.get("url")} for c in best["clips"]],
+           "status": "passed" if (best["score"] is None or best["score"] >= PASS_SCORE) else "failed"}
+    os.makedirs(RESULTS, exist_ok=True)
+    json.dump(res, open(os.path.join(RESULTS, f"{slug}.json"), "w"), indent=1)
+    shutil.rmtree(wd, ignore_errors=True)
+    log("done", slug, res["status"], res["score"])
+    return res
+
+
+if __name__ == "__main__":
+    os.makedirs(VIDEOS, exist_ok=True); os.makedirs(RESULTS, exist_ok=True)
+    targets = sys.argv[1:] or sorted(glob.glob(os.path.join(PLANS, "*.json")))
+    failed = 0
+    for p in targets:
+        plan = json.load(open(p))
+        slug = f"{plan['id']:03d}-{plan['slug']}"
+        if os.path.exists(os.path.join(RESULTS, f"{slug}.json")) and not os.environ.get("FORCE"):
+            continue
+        try:
+            make(p)
+        except Exception as e:
+            failed += 1
+            log("FAILED", slug, repr(e))
+    sys.exit(1 if failed and failed == len(targets) else 0)
