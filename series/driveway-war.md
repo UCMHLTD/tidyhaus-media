@@ -24,7 +24,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 1 The Line - 2 The Counter-Offer - 3 The Initials (GM = Gary Martin, ex-husband) - 4 Group chat finds out
 5 The Bin Heist - 6 The Inspector (Keith) - 7 The Rain - 8 The Truce (water runs downhill) - 9 The Wedding booking (Chloe)
 
-## Written, rendering/queued (2026-12-21)
+## Scheduled (10-13 on 2026-12-21, 14-17 on 2026-12-22)
 10 The Rehearsal - 11 Seating Plan (chat) - 12 The Moss Returns (stencil with narrator's logo found)
 13 The Speech (Gary's nan alive on table 9; deeds in the name on the narrator's van)
 14 The Deeds (Brannigan's Pressure Washing; Linda+Gary were RENTING - "deposit" was a rental deposit; rent still paid into an unchecked account; note: house to whoever cleans last; someone already washing outside)
