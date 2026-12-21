@@ -1,0 +1,38 @@
+{
+ "id": 204,
+ "slug": "wyr-christmas-4",
+ "mode": "wyr",
+ "title": "Would you rather: Christmas edition",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, Christmas edition. Your family will judge you.",
+ "intro_red": "CHRISTMAS EDITION",
+ "intro_blue": "FAMILY WILL JUDGE",
+ "questions": [
+  {
+   "red": "wrap every present in the house",
+   "blue": "clean up all the wrapping paper after"
+  },
+  {
+   "red": "hoover pine needles until March",
+   "blue": "have a fake tree that smells of the loft"
+  },
+  {
+   "red": "wash up after Christmas dinner alone",
+   "blue": "cook Christmas dinner alone"
+  },
+  {
+   "red": "get glitter out of the carpet",
+   "blue": "scrub gravy off the ceiling"
+  },
+  {
+   "red": "have the in-laws stay for a week",
+   "blue": "do their laundry for a month"
+  },
+  {
+   "red": "take the decorations down on Boxing Day",
+   "blue": "leave them up until February"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Christmas edition \ud83c\udf84\ud83d\udd34\ud83d\udd35 Comment your picks down below \ud83d\udc47 #wouldyourather #christmas #ukhome #cleaning"
+}

@@ -1,0 +1,54 @@
+{
+ "id": 404,
+ "slug": "cleaning-quiz-4",
+ "mode": "quiz",
+ "title": "Cleaning quiz 4",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Most people get two of these wrong. Prove me wrong.",
+ "intro_card": "Most people get 2 wrong",
+ "questions": [
+  {
+   "q": "Safest way to clean a cast iron pan?",
+   "options": [
+    "Soak it overnight",
+    "Put it in the dishwasher",
+    "Scrub, then dry it on the hob"
+   ],
+   "answer": 2,
+   "why": "Soaking and dishwashers make it rust. Dry it fully, then a thin coat of oil."
+  },
+  {
+   "q": "How often should you wash your pillows?",
+   "options": [
+    "Every week",
+    "Every few months",
+    "Never"
+   ],
+   "answer": 1,
+   "why": "Pillowcases weekly, the pillows themselves every few months. Check the label first."
+  },
+  {
+   "q": "Why not clean windows in bright sun?",
+   "options": [
+    "The glass gets too hot",
+    "The cleaner dries too fast and streaks",
+    "The sun fades the cloth"
+   ],
+   "answer": 1,
+   "why": "It dries before you can wipe it off. Pick a cloudy day."
+  },
+  {
+   "q": "White water ring on a wooden table?",
+   "options": [
+    "Rub it with an ice cube",
+    "Warm it gently with a hairdryer",
+    "Scrub it with bleach"
+   ],
+   "answer": 1,
+   "why": "The white ring is trapped moisture. Low, gentle heat helps it escape."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Most people get 2 wrong \ud83d\udc40 Comment your score down below \ud83d\udc47 #cleaningtips #quiz #ukhome #cleantok"
+}
