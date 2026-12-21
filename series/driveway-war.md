@@ -24,6 +24,14 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 1 The Line - 2 The Counter-Offer - 3 The Initials (GM = Gary Martin, ex-husband) - 4 Group chat finds out
 5 The Bin Heist - 6 The Inspector (Keith) - 7 The Rain - 8 The Truce (water runs downhill) - 9 The Wedding booking (Chloe)
 
+## Written, rendering/queued (2026-12-21)
+10 The Rehearsal - 11 Seating Plan (chat) - 12 The Moss Returns (stencil with narrator's logo found)
+13 The Speech (Gary's nan alive on table 9; deeds in the name on the narrator's van)
+14 The Deeds (Brannigan's Pressure Washing; Linda+Gary were RENTING - "deposit" was a rental deposit; rent still paid into an unchecked account; note: house to whoever cleans last; someone already washing outside)
+15 Last Clean Wins (chat: it's Gary's 91yo nan washing; Pat buys a washer; Keith's is petrol; "has anyone seen Chloe?")
+16 Midnight Washing (Linda+Gary secretly tag-teaming; 4th washer behind the van)
+17 The Fourth Washer (Chloe in wedding dress; Elm Moss Co. sticker; Keith: "it's ours")
+
 ## Arc 2: The Wedding (10-18)
 10 The Rehearsal - Chloe's fiance turns up to inspect the patio. It's Keith's son. Keith is about to be family.
 11 Seating Plan (chat) - Group chat leaks the seating plan: Linda and Gary on one table... with Keith. Dev runs a sweepstake.
@@ -38,7 +46,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 ## Arc 3: The Offer (19-27)
 19 Who Paid? - The anonymous offer. Each suspect has a motive.
 20 Keith's Alibi (chat) - Keith posts a gym selfie as an alibi; Dev spots Linda's wheelie bin in the mirror.
-21 Linda and Keith - Linda and Keith have been secretly... running a moss-removal business together.
+21 Elm Moss Co. - (revealed early in 17) Linda and Keith's moss business. New twist: they GROW moss on customers' drives, then get paid to remove it. Who grew the GM letters?
 22 Gary Is Broke - Gary admits he's broke; the truce money was borrowed from Pat.
 23 Pat's Ledger - Pat has been lending money to the whole street for years. Pat runs Elm Close.
 24 The Sister (chat) - Pat's sister, who's been told everything, turns up. She's the solicitor from part 18.
@@ -53,3 +61,8 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 - Part 5*: Linda's bins have a sticker from "Elm Moss Co." (Linda and Keith's business, 21).
 - Part 7: the narrator was paid twice by card (company card, 26).
 - Part 9: Chloe says "I know what you've been doing" (she knows more than she says; 17).
+- Part 12: the stencil had the narrator's company logo; narrator hid it in the van, Pat saw (pay off 19-25).
+- Part 13: Gary's nan (91, table nine) is alive and sharp. Candidate for the anonymous £50k offer (19-23).
+- Part 14: rent still paid every month into Brannigan's account "nobody has checked since the funeral". WHO has been collecting it? (pay off 20-26).
+- Part 14: narrator inherited Brannigan's van (the van name = deeds name; ties to 27 framing).
+- Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).
