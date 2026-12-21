@@ -1,0 +1,38 @@
+{
+ "id": 205,
+ "slug": "wyr-neighbours-5",
+ "mode": "wyr",
+ "title": "Would you rather: neighbours edition",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, neighbours edition. Choose carefully, they're watching.",
+ "intro_red": "NEIGHBOURS EDITION",
+ "intro_blue": "THEY'RE WATCHING",
+ "questions": [
+  {
+   "red": "share a driveway with your ex",
+   "blue": "share a wheelie bin with your boss"
+  },
+  {
+   "red": "have a neighbour who pressure washes at 6am",
+   "blue": "one who does karaoke at midnight"
+  },
+  {
+   "red": "be added to the street group chat",
+   "blue": "be talked about in it"
+  },
+  {
+   "red": "have a neighbour who borrows your hoover and never returns it",
+   "blue": "one who returns it full"
+  },
+  {
+   "red": "mow the whole street's lawns once",
+   "blue": "put out everyone's bins for a year"
+  },
+  {
+   "red": "live next to someone with a spotless house who judges yours",
+   "blue": "someone messy who never notices"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Neighbours edition \ud83c\udfe1\ud83d\udd34\ud83d\udd35 Which neighbour are YOU? Comment your picks down below \ud83d\udc47 #wouldyourather #neighbours #ukhome #cleaning"
+}
