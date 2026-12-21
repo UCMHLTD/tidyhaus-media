@@ -1,0 +1,4 @@
+{
+ "slug": "311-driveway-chat-11",
+ "error": "HTTPError('401 Client Error: Unauthorized for url: https://api.elevenlabs.io/v1/text-to-speech/nPczCjzI2devNBz1zQrb/with-timestamps')"
+}
