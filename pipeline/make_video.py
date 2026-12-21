@@ -59,6 +59,9 @@ def voice(text, out_mp3):
         for w in words:
             res.append((w, t, t + 0.3)); t += 0.36
         return res
+    global ELEVEN_DOWN
+    if ELEVEN_DOWN or os.environ.get("TTS_FALLBACK") == "1":
+        return free_voice(text, out_mp3)
     r = http().post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
@@ -66,6 +69,10 @@ def voice(text, out_mp3):
               "voice_settings": {"stability": 0.6, "similarity_boost": 0.75, "style": 0.12,
                                  "use_speaker_boost": True, "speed": float(os.environ.get("VOICE_SPEED", "1.0"))}},
         timeout=120)
+    if r.status_code in (401, 402, 429) and os.environ.get("TTS_AUTO_FALLBACK", "1") == "1":
+        log("ElevenLabs", r.status_code, "-> free fallback voice for the rest of this run")
+        ELEVEN_DOWN = True
+        return free_voice(text, out_mp3)
     r.raise_for_status()
     j = r.json()
     open(out_mp3, "wb").write(base64.b64decode(j["audio_base64"]))
@@ -80,6 +87,42 @@ def voice(text, out_mp3):
         cur += c; pe = e
     if cur: res.append((cur, cs, pe))
     return res
+
+
+ELEVEN_DOWN = False
+# Temporary free fallback (owner approved 2026-12-21 while ElevenLabs is out of characters):
+# Daniel -> British male, Brian -> American male. Remove once ElevenLabs is back.
+FREE_VOICES = {"onwK4e9ZLuTAKqWW03F9": "en-GB-RyanNeural", "nPczCjzI2devNBz1zQrb": "en-US-AndrewNeural"}
+
+
+def free_voice(text, out_mp3):
+    import asyncio, edge_tts
+    v = FREE_VOICES.get(VOICE, "en-GB-RyanNeural")
+    pct = round((float(os.environ.get("VOICE_SPEED", "1.0")) - 1) * 100)
+    comm = edge_tts.Communicate(text, v, rate=f"{pct:+d}%", boundary="WordBoundary")
+    res = []
+
+    async def run():
+        with open(out_mp3, "wb") as f:
+            async for ch in comm.stream():
+                if ch["type"] == "audio":
+                    f.write(ch["data"])
+                elif ch["type"] == "WordBoundary":
+                    s0 = ch["offset"] / 1e7
+                    res.append([ch["text"], s0, s0 + ch["duration"] / 1e7])
+    asyncio.run(run())
+    # edge-tts boundaries drop punctuation; re-attach it from the original text so captions match
+    toks = text.split(); out, ti = [], 0
+    for w, s0, e0 in res:
+        word = w
+        while ti < len(toks):
+            core = re.sub(r"[^\w']", "", toks[ti]).lower()
+            if core and core == re.sub(r"[^\w']", "", w).lower():
+                word = toks[ti]; ti += 1; break
+            if not core: ti += 1; continue
+            break
+        out.append((word, s0, e0))
+    return out
 
 
 def media_duration(p):

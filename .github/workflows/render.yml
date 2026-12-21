@@ -22,7 +22,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libass9 > /dev/null
-          pip install -q requests pillow numpy
+          pip install -q requests pillow numpy edge-tts
           mkdir -p ~/.fonts && cp pipeline/fonts/*.otf ~/.fonts/ && fc-cache -f > /dev/null
       - name: Render new plans
         env:
