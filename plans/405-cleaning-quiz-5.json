@@ -1,0 +1,54 @@
+{
+ "id": 405,
+ "slug": "cleaning-quiz-5",
+ "mode": "quiz",
+ "title": "Cleaning quiz 5",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Your mum swears she knows all four of these. Does she?",
+ "intro_card": "Your mum swears she knows these",
+ "questions": [
+  {
+   "q": "Washing machine smells musty. What helps most?",
+   "options": [
+    "Use more detergent",
+    "Leave the door open between washes",
+    "Only wash on cold"
+   ],
+   "answer": 1,
+   "why": "Trapped damp feeds the smell. Leave the door and drawer open, and run a hot empty wash now and then."
+  },
+  {
+   "q": "Which order should you clean a room in?",
+   "options": [
+    "Bottom to top",
+    "Top to bottom",
+    "Middle outwards"
+   ],
+   "answer": 1,
+   "why": "Dust falls down. Do shelves and surfaces first, floors last."
+  },
+  {
+   "q": "What should you never use on marble?",
+   "options": [
+    "Warm soapy water",
+    "Vinegar or lemon",
+    "A soft cloth"
+   ],
+   "answer": 1,
+   "why": "Acids etch the stone and leave dull marks. Stick to mild soap and water."
+  },
+  {
+   "q": "What does an open box of baking soda do in the fridge?",
+   "options": [
+    "Absorbs smells",
+    "Kills all the germs",
+    "Keeps food fresh for longer"
+   ],
+   "answer": 0,
+   "why": "It soaks up odours. It doesn't replace a proper wipe-down."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Your mum swears she knows all 4 🧽👀 Comment your score down below 👇 #cleaningtips #quiz #ukhome #cleantok"
+}

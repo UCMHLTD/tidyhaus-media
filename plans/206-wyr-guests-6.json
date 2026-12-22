@@ -1,0 +1,38 @@
+{
+ "id": 206,
+ "slug": "wyr-guests-6",
+ "mode": "wyr",
+ "title": "Would you rather: house guests edition",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, house guests edition. They're arriving tomorrow.",
+ "intro_red": "HOUSE GUESTS EDITION",
+ "intro_blue": "THEY ARRIVE TOMORROW",
+ "questions": [
+  {
+   "red": "make every guest take their shoes off",
+   "blue": "let them bring their muddy dog"
+  },
+  {
+   "red": "host Christmas in a tiny flat",
+   "blue": "drive four hours to someone else's"
+  },
+  {
+   "red": "clean the bathroom before they arrive",
+   "blue": "clean it after they leave"
+  },
+  {
+   "red": "catch a guest snooping in your cupboards",
+   "blue": "find they rearranged your fridge"
+  },
+  {
+   "red": "share a sofa bed with a snoring uncle",
+   "blue": "sleep in the bath"
+  },
+  {
+   "red": "have guests who leave a day early",
+   "blue": "guests who do all the washing up but stay a week"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "House guests edition 🎄🔴🔵 Which one are you picking? Comment your picks down below 👇 #wouldyourather #christmas #ukhome #cleaning"
+}
