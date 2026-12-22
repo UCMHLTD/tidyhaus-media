@@ -21,6 +21,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 5. Never resolve a cliffhanger the obvious way. If viewers would guess A, do B, which still makes sense looking back.
 
 ## Posted
+(10-17 posted/scheduled 2026-12-21/22)
 1 The Line - 2 The Counter-Offer - 3 The Initials (GM = Gary Martin, ex-husband) - 4 Group chat finds out
 5 The Bin Heist - 6 The Inspector (Keith) - 7 The Rain - 8 The Truce (water runs downhill) - 9 The Wedding booking (Chloe)
 
@@ -31,6 +32,12 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 15 Last Clean Wins (chat: it's Gary's 91yo nan washing; Pat buys a washer; Keith's is petrol; "has anyone seen Chloe?")
 16 Midnight Washing (Linda+Gary secretly tag-teaming; 4th washer behind the van)
 17 The Fourth Washer (Chloe in wedding dress; Elm Moss Co. sticker; Keith: "it's ours")
+
+## Scheduled 2026-12-23
+18 The Ruling (solicitor in slippers greets "morning Pat" unintroduced; LAST PROFESSIONAL clean; £50k text)
+19 Who Paid? (offer rises to £60k; last professional clean was Elm Moss Co. moss removal, paid by Gary 3 weeks ago, so on paper Elm Moss Co. wins; text: "Ask Keith who his real cousin is")
+20 Keith's Alibi (chat: gym selfie 6:14am; Linda's bin in mirror; green trays; Nan joins: "Keith isn't your cousin, Gary. Pat knows.")
+21 Elm Moss Co. (40 moss trays in Linda's garage; plant moss then sell removal; they did Gary's side twice; they did NOT grow GM; last tray grows the NARRATOR's initials; Pat will only talk on Thursday, bin day)
 
 ## Arc 2: The Wedding (10-18)
 10 The Rehearsal - Chloe's fiance turns up to inspect the patio. It's Keith's son. Keith is about to be family.
@@ -43,7 +50,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 17 The Fourth Washer - It's Chloe. She wants the house so her parents have to share it forever.
 18 The Ruling - A solicitor arrives. "Last clean" means last PROFESSIONAL clean. Everyone turns to the narrator. Cliff: "I've been offered £50,000 to never clean it again."
 
-## Arc 3: The Offer (19-27)
+## Arc 3: The Offer (19-27) (19-21 written; 22+ must pay off: Pat's Thursday/bin day talk, Nan's "Keith isn't your cousin", narrator's initials in moss, who sends the offers)
 19 Who Paid? - The anonymous offer. Each suspect has a motive.
 20 Keith's Alibi (chat) - Keith posts a gym selfie as an alibi; Dev spots Linda's wheelie bin in the mirror.
 21 Elm Moss Co. - (revealed early in 17) Linda and Keith's moss business. New twist: they GROW moss on customers' drives, then get paid to remove it. Who grew the GM letters?
@@ -65,4 +72,8 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 - Part 13: Gary's nan (91, table nine) is alive and sharp. Candidate for the anonymous £50k offer (19-23).
 - Part 14: rent still paid every month into Brannigan's account "nobody has checked since the funeral". WHO has been collecting it? (pay off 20-26).
 - Part 14: narrator inherited Brannigan's van (the van name = deeds name; ties to 27 framing).
+- Part 18: solicitor says "morning Pat" though nobody introduced them (she is Pat's sister, reveal 24).
+- Part 19: offer texts come from one unknown number; sender wants Elm Moss Co. to stay "last professional clean" but ALSO tips off about Keith -> sender is NOT Keith (candidates: Nan, Linda double-crossing Keith, Pat). Pay off 22-27.
+- Part 20: Nan joined the chat - who added her? (Pat did; 23). Nan says "Pat knows" about Keith.
+- Part 21: Pat will only talk on Thursday, bin day (pay off 23-24, at the bins). Moss tray growing narrator's initials (framing, 26-27).
 - Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).
