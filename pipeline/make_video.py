@@ -100,10 +100,10 @@ def free_voice(text, out_mp3):
     import asyncio, edge_tts
     v = FREE_VOICES.get(VOICE, "en-GB-RyanNeural")
     pct = round((float(os.environ.get("VOICE_SPEED", "1.0")) - 1) * 100)
-    comm = edge_tts.Communicate(text, v, rate=f"{pct:+d}%", boundary="WordBoundary")
     res = []
 
     async def run():
+        comm = edge_tts.Communicate(text, v, rate=f"{pct:+d}%", boundary="WordBoundary")
         with open(out_mp3, "wb") as f:
             async for ch in comm.stream():
                 if ch["type"] == "audio":
@@ -116,7 +116,7 @@ def free_voice(text, out_mp3):
             res.clear(); asyncio.run(run()); break
         except Exception as e:
             if attempt == 3: raise
-            log("edge-tts retry", attempt + 1, type(e).__name__); time.sleep(5 * (attempt + 1))
+            log("edge-tts retry", attempt + 1, type(e).__name__, repr(text[:80])); time.sleep(5 * (attempt + 1))
     # edge-tts boundaries drop punctuation; re-attach it from the original text so captions match
     toks = text.split(); out, ti = [], 0
     for w, s0, e0 in res:
