@@ -1,3 +1,4 @@
+import time
 #!/usr/bin/env python3
 """TidyHaus video pipeline.
 
@@ -110,7 +111,12 @@ def free_voice(text, out_mp3):
                 elif ch["type"] == "WordBoundary":
                     s0 = ch["offset"] / 1e7
                     res.append([ch["text"], s0, s0 + ch["duration"] / 1e7])
-    asyncio.run(run())
+    for attempt in range(4):  # edge-tts sometimes drops the connection; retry with a pause
+        try:
+            res.clear(); asyncio.run(run()); break
+        except Exception as e:
+            if attempt == 3: raise
+            log("edge-tts retry", attempt + 1, type(e).__name__); time.sleep(5 * (attempt + 1))
     # edge-tts boundaries drop punctuation; re-attach it from the original text so captions match
     toks = text.split(); out, ti = [], 0
     for w, s0, e0 in res:
