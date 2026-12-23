@@ -1,0 +1,38 @@
+{
+ "id": 207,
+ "slug": "wyr-christmas-eve-7",
+ "mode": "wyr",
+ "title": "Would you rather: Christmas Eve edition",
+ "title_card": "WOULD YOU RATHER?",
+ "intro": "Would you rather, Christmas Eve edition. Tonight's the night.",
+ "intro_red": "CHRISTMAS EVE EDITION",
+ "intro_blue": "TONIGHT'S THE NIGHT",
+ "questions": [
+  {
+   "red": "wrap every present at 2am tonight",
+   "blue": "wrap them at 6am Christmas morning"
+  },
+  {
+   "red": "peel fifty sprouts",
+   "blue": "scrub the roasting tin after"
+  },
+  {
+   "red": "build a toy with 300 tiny pieces",
+   "blue": "hoover up the packaging for a week"
+  },
+  {
+   "red": "eat Christmas dinner at 11am",
+   "blue": "eat it at 8pm"
+  },
+  {
+   "red": "deep clean the whole house tonight",
+   "blue": "clean up the whole mess on Boxing Day"
+  },
+  {
+   "red": "open one present tonight",
+   "blue": "wait until everyone's awake tomorrow"
+  }
+ ],
+ "outro": "Comment your picks down below. Red or blue for each one.",
+ "caption": "Christmas Eve edition 🎄🎁 Red or blue? Comment your picks down below 👇 #wouldyourather #christmaseve #ukhome #cleaning"
+}

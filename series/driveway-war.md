@@ -39,6 +39,11 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 20 Keith's Alibi (chat: gym selfie 6:14am; Linda's bin in mirror; green trays; Nan joins: "Keith isn't your cousin, Gary. Pat knows.")
 21 Elm Moss Co. (40 moss trays in Linda's garage; plant moss then sell removal; they did Gary's side twice; they did NOT grow GM; last tray grows the NARRATOR's initials; Pat will only talk on Thursday, bin day)
 
+## Scheduled 2026-12-24
+22 Gary Is Broke (Gary sleeping in his car on his half; all money borrowed from PAT; Pat's pink-pen notebook; last page = list of names, all ticked except the narrator's: "ask him about the van")
+23 Pat's Ledger (Thursday at the bins: Pat was BRANNIGAN's wife, 31 yrs, kept her own name; she collects the rent and lends it back to the street; "what's under the passenger seat of the van?")
+24 The Sister (chat: envelope under van seat; Pat adds solicitor Marion, "Morning Pat" again; Marion = Pat's sister; inside: USB stick "PAT'S FOOTAGE. DO NOT WATCH" from Pat's kitchen drawer, dated LAST TUESDAY -> someone has been in the van)
+
 ## Arc 2: The Wedding (10-18)
 10 The Rehearsal - Chloe's fiance turns up to inspect the patio. It's Keith's son. Keith is about to be family.
 11 Seating Plan (chat) - Group chat leaks the seating plan: Linda and Gary on one table... with Keith. Dev runs a sweepstake.
@@ -50,7 +55,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 17 The Fourth Washer - It's Chloe. She wants the house so her parents have to share it forever.
 18 The Ruling - A solicitor arrives. "Last clean" means last PROFESSIONAL clean. Everyone turns to the narrator. Cliff: "I've been offered £50,000 to never clean it again."
 
-## Arc 3: The Offer (19-27) (19-21 written; 22+ must pay off: Pat's Thursday/bin day talk, Nan's "Keith isn't your cousin", narrator's initials in moss, who sends the offers)
+## Arc 3: The Offer (19-27) (19-24 written; 25 must show what's on the stick and who put it in the van; 22+ must pay off: Pat's Thursday/bin day talk, Nan's "Keith isn't your cousin", narrator's initials in moss, who sends the offers)
 19 Who Paid? - The anonymous offer. Each suspect has a motive.
 20 Keith's Alibi (chat) - Keith posts a gym selfie as an alibi; Dev spots Linda's wheelie bin in the mirror.
 21 Elm Moss Co. - (revealed early in 17) Linda and Keith's moss business. New twist: they GROW moss on customers' drives, then get paid to remove it. Who grew the GM letters?
@@ -60,6 +65,12 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 25 The Recording - Pat filmed everything since part 1. The footage shows someone re-growing the moss in part 12... with a stencil.
 26 The Stencil - The stencil was bought with the narrator's company card.
 27 Framed - Someone is framing the narrator. Cliff: the van keys are missing and the van is parked on the drive, engine running.
+
+## Arc 3 revised (25-27, follows what 22-24 actually set up)
+25 The Recording - Pat's footage: her doorbell cam caught someone re-growing GM with a stencil in part 12. Face hidden, but they're wearing a Brannigan's Pressure Washing jacket. Only two exist: narrator's and Brannigan's (buried with him? no - Pat kept it).
+26 The Stencil - stencil bought on the narrator's company card (seed part 7). Pat's jacket is missing from her hall. Cliff: Chloe returns it, washed.
+27 Framed - someone is framing the narrator so the "last professional clean" is void and the house goes to... (whoever is next in the will). Van keys missing, van on the drive, engine running.
+Unpaid seeds to keep: Keith isn't Gary's cousin (who is he? 28-30), Nan's role in the offers, who sends the £50k/£60k texts, narrator's initials moss tray.
 
 ## Arc 4: (28-40) keep extending in the same way, planting and paying off.
 
@@ -76,4 +87,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 - Part 19: offer texts come from one unknown number; sender wants Elm Moss Co. to stay "last professional clean" but ALSO tips off about Keith -> sender is NOT Keith (candidates: Nan, Linda double-crossing Keith, Pat). Pay off 22-27.
 - Part 20: Nan joined the chat - who added her? (Pat did; 23). Nan says "Pat knows" about Keith.
 - Part 21: Pat will only talk on Thursday, bin day (pay off 23-24, at the bins). Moss tray growing narrator's initials (framing, 26-27).
+- Part 22: Gary sleeps in his car with the handbrake on "out of spite" (car will matter later: it's parked on the line).
+- Part 23: Pat kept her own name; Brannigan "kept his van" (Pat may have a spare van key -> 24/27).
+- Part 24: USB stick label dated last Tuesday; someone has van access. Marion does "wills and parking appeals".
 - Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).

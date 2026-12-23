@@ -1,0 +1,54 @@
+{
+ "id": 406,
+ "slug": "cleaning-quiz-6",
+ "mode": "quiz",
+ "title": "Cleaning quiz 6",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Christmas Eve test. Get all four right and you're hosting.",
+ "intro_card": "Get all four and you host",
+ "questions": [
+  {
+   "q": "Tea-stained mug. What shifts it best?",
+   "options": [
+    "A bicarb and water paste",
+    "Cold water and a soak",
+    "Washing-up liquid only"
+   ],
+   "answer": 0,
+   "why": "Bicarb is a gentle scrub. A paste and a quick rub lifts tea stains."
+  },
+  {
+   "q": "Best way to clean a phone or laptop screen?",
+   "options": [
+    "Kitchen roll and glass spray",
+    "A slightly damp microfibre cloth",
+    "A scouring pad"
+   ],
+   "answer": 1,
+   "why": "Paper and harsh sprays can scratch or strip the coating. Soft microfibre is safest."
+  },
+  {
+   "q": "Fresh spill on the carpet. How do you blot it?",
+   "options": [
+    "Rub hard in circles",
+    "From the outside in",
+    "From the middle out"
+   ],
+   "answer": 1,
+   "why": "Working inwards stops the stain spreading. Never rub, it pushes it deeper."
+  },
+  {
+   "q": "Soaking wet trainers. Fastest safe way to dry them?",
+   "options": [
+    "Tumble dryer on high",
+    "Stuffed with newspaper, air dried",
+    "Straight on the radiator"
+   ],
+   "answer": 1,
+   "why": "Newspaper soaks up the water. High heat can warp the soles and melt the glue."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Get all 4 right and you're hosting Christmas 🎄🧽 Comment your score down below 👇 #cleaningtips #quiz #ukhome #cleantok"
+}
