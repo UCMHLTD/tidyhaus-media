@@ -11,7 +11,7 @@ Same "Rules for every episode" as series/driveway-war.md (shocking flat first li
 - (to introduce) Sandra, narrator's ex-business partner who kept half the round.
 
 ## Posted / scheduled
-1 The Clean Windows (2026-12-24): empty house, insides of windows spotless; key on narrator's ring was SWAPPED (same shape, different scratches); calendar on fridge circles every visit; next Tuesday says "he finds out".
+1 The Clean Windows (scheduled 2026-12-24 19:11): empty house, insides of windows spotless; key on narrator's ring was SWAPPED (same shape, different scratches); calendar on fridge circles every visit; next Tuesday says "he finds out".
 
 ## Arc 1 plan (2-10)
 2 The Swap - who could have swapped the key? It's been on his ring 24/7... except the day his van was at the car wash. The car wash is run by Derek's daughter.

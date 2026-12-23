@@ -39,7 +39,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 20 Keith's Alibi (chat: gym selfie 6:14am; Linda's bin in mirror; green trays; Nan joins: "Keith isn't your cousin, Gary. Pat knows.")
 21 Elm Moss Co. (40 moss trays in Linda's garage; plant moss then sell removal; they did Gary's side twice; they did NOT grow GM; last tray grows the NARRATOR's initials; Pat will only talk on Thursday, bin day)
 
-## Scheduled 2026-12-24
+## Scheduled 2026-12-24 (Metricool: 22 08:47, 23 10:23, 24 13:52)
 22 Gary Is Broke (Gary sleeping in his car on his half; all money borrowed from PAT; Pat's pink-pen notebook; last page = list of names, all ticked except the narrator's: "ask him about the van")
 23 Pat's Ledger (Thursday at the bins: Pat was BRANNIGAN's wife, 31 yrs, kept her own name; she collects the rent and lends it back to the street; "what's under the passenger seat of the van?")
 24 The Sister (chat: envelope under van seat; Pat adds solicitor Marion, "Morning Pat" again; Marion = Pat's sister; inside: USB stick "PAT'S FOOTAGE. DO NOT WATCH" from Pat's kitchen drawer, dated LAST TUESDAY -> someone has been in the van)
