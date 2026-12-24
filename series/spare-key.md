@@ -13,6 +13,8 @@ Same "Rules for every episode" as series/driveway-war.md (shocking flat first li
 ## Posted / scheduled
 1 The Clean Windows (scheduled 2026-12-24 19:11): empty house, insides of windows spotless; key on narrator's ring was SWAPPED (same shape, different scratches); calendar on fridge circles every visit; next Tuesday says "he finds out".
 
+2 The Swap (scheduled 2026-12-25): car wash is Derek's daughter Kelly's; real key has a heart-shaped chip (Kelly, age 6, screwdriver); Kelly has had the real key all along; so whose key is on narrator's ring and what does it open?
+
 ## Arc 1 plan (2-10)
 2 The Swap - who could have swapped the key? It's been on his ring 24/7... except the day his van was at the car wash. The car wash is run by Derek's daughter.
 3 Next Tuesday - he goes in early. The house is spotless inside too. Someone is living there tidily. Fresh lemons in the fruit bowl.
@@ -25,6 +27,8 @@ Same "Rules for every episode" as series/driveway-war.md (shocking flat first li
 10 The Ladder - narrator's ladder found at a house he's never cleaned.
 
 ## Seeds
+- Part 2: Kelly gets a postcard "from Spain" every week (pay off 4: postmarked the next town).
+- Part 2*: narrator's mystery key opens something on his own round (Joy's at 14? Sandra's? pay off 3-6).
 - Part 1: swapped key has "different scratches" (the real key has a tiny chip shaped like a heart; Derek's daughter's habit, pay off 2-4).
 - Part 1: he "doesn't do insides" (Sandra does, 8-9).
 - Part 1*: dust sheets on everything EXCEPT one armchair facing the window (someone sits there watching the street, 3-5).

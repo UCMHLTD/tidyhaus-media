@@ -44,6 +44,17 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 23 Pat's Ledger (Thursday at the bins: Pat was BRANNIGAN's wife, 31 yrs, kept her own name; she collects the rent and lends it back to the street; "what's under the passenger seat of the van?")
 24 The Sister (chat: envelope under van seat; Pat adds solicitor Marion, "Morning Pat" again; Marion = Pat's sister; inside: USB stick "PAT'S FOOTAGE. DO NOT WATCH" from Pat's kitchen drawer, dated LAST TUESDAY -> someone has been in the van)
 
+## Scheduled 2026-12-25
+25 The Recording (Pat's doorbell footage: narrator's part-2 splashing WAS on purpose; 4am wedding morning someone in a Brannigan's jacket stencils GM back, humming the Countdown theme; they walked OUT of Pat's front door)
+26 The Stencil (Stencil Express £14.99 on narrator's company card, delivered to no.6; part-7 "paid twice": Gary's payment came off the narrator's own card; Nan has lived in Pat's spare room since the wedding; Nan: "I didn't grow those letters. I grew them back. Whoever grew them first wanted them gone."; Chloe brings back the jacket washed: "did you tell him?")
+27 Framed (chat: card statement posted on Elm Close Facebook page; Nan has never owned a computer (so someone ELSE used the card); Marion: fraud voids the clean, house passes to "my son"; Brannigan had a son, "he's in this chat", Nan: "Wrong man, Gary" (not Keith); narrator's van keys gone, van on drive, engine running)
+
+## Arc 4 plan (28-36), follows 25-27
+28 The Van - who's in the van: it's Keith, but asleep in the passenger seat, he's been sleeping in the van since Linda kicked him out (mirror of Gary in his car). Keith didn't take the keys: they were left in the ignition by whoever posted the statement. Cliff: the van's satnav has one saved address: "HOME" and it's not Elm Close.
+29 HOME - satnav leads to a caravan by the sea; Brannigan's caravan; full of Countdown mugs and a framed photo of a young Dev. Cliff: Dev isn't Dev's real name.
+30 The Son (chat) - Dev is Brannigan's son (seed: runs the chat, knows everything, kept everyone fighting so no one cleaned "last"). Twist: Dev doesn't WANT the house; he wants the van. Why?
+31-36: who first grew GM (Chloe? planting so the drive would look neglected?), who used the card (Dev had the card number from the chat group-pay in part 15?), Keith's real identity (Pat's nephew?), the £50k/£60k sender, narrator's initials moss tray.
+
 ## Arc 2: The Wedding (10-18)
 10 The Rehearsal - Chloe's fiance turns up to inspect the patio. It's Keith's son. Keith is about to be family.
 11 Seating Plan (chat) - Group chat leaks the seating plan: Linda and Gary on one table... with Keith. Dev runs a sweepstake.
@@ -90,4 +101,7 @@ Unpaid seeds to keep: Keith isn't Gary's cousin (who is he? 28-30), Nan's role i
 - Part 22: Gary sleeps in his car with the handbrake on "out of spite" (car will matter later: it's parked on the line).
 - Part 23: Pat kept her own name; Brannigan "kept his van" (Pat may have a spare van key -> 24/27).
 - Part 24: USB stick label dated last Tuesday; someone has van access. Marion does "wills and parking appeals".
+- Part 25: Countdown theme humming (Nan, paid off 26); Brannigan's jacket (2 made; narrator's in van; Pat's was on her hall hook).
+- Part 26: "whoever grew them first wanted them gone" -> who first grew GM before the wedding? (not Nan; pay off 29-33). Chloe + Nan are a team: what's their goal? (30-34)
+- Part 27: someone with a computer posted the statement; the van keys were taken while narrator was typing in chat (so the taker was NOT in the chat at that moment or typed from a phone in the van). Next heir = Brannigan's son, "in this chat", not Keith.
 - Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).
