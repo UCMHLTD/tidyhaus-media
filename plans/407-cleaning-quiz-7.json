@@ -1,0 +1,54 @@
+{
+ "id": 407,
+ "slug": "cleaning-quiz-7",
+ "mode": "quiz",
+ "title": "Cleaning quiz 7",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Christmas Day clean-up quiz. Four questions. No cheating.",
+ "intro_card": "Christmas clean-up quiz",
+ "questions": [
+  {
+   "q": "Gravy splashed on your shirt. What goes on first?",
+   "options": [
+    "Washing-up liquid",
+    "Salt",
+    "Hot water only"
+   ],
+   "answer": 0,
+   "why": "Gravy is greasy. Washing-up liquid breaks down grease before you wash it."
+  },
+  {
+   "q": "Burnt-on roasting tin. Best first step?",
+   "options": [
+    "Scrape it with a metal knife",
+    "Soak it in hot soapy water",
+    "Leave it until New Year"
+   ],
+   "answer": 1,
+   "why": "A good soak loosens the burnt bits so they wipe off without scratching."
+  },
+  {
+   "q": "Pine needles in the carpet. What do you use?",
+   "options": [
+    "The hoover's hose attachment",
+    "The hoover's brush head",
+    "A damp mop"
+   ],
+   "answer": 0,
+   "why": "Needles can jam the spinning brush bar. The hose picks them up cleanly."
+  },
+  {
+   "q": "Glitter all over the sofa. What lifts it fastest?",
+   "options": [
+    "A damp cloth",
+    "A lint roller",
+    "A hairdryer"
+   ],
+   "answer": 1,
+   "why": "Sticky rollers grab glitter. Damp cloths smear it and hairdryers spread it."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Christmas Day clean-up quiz 🎄✨ Get all 4 right? Comment your score down below 👇 #cleaningtips #quiz #ukhome #cleantok"
+}
