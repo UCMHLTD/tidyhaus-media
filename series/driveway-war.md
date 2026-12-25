@@ -49,10 +49,16 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 26 The Stencil (Stencil Express £14.99 on narrator's company card, delivered to no.6; part-7 "paid twice": Gary's payment came off the narrator's own card; Nan has lived in Pat's spare room since the wedding; Nan: "I didn't grow those letters. I grew them back. Whoever grew them first wanted them gone."; Chloe brings back the jacket washed: "did you tell him?")
 27 Framed (chat: card statement posted on Elm Close Facebook page; Nan has never owned a computer (so someone ELSE used the card); Marion: fraud voids the clean, house passes to "my son"; Brannigan had a son, "he's in this chat", Nan: "Wrong man, Gary" (not Keith); narrator's van keys gone, van on drive, engine running)
 
+## Written 2026-12-25 (for 2026-12-26)
+28 The Van (Keith asleep in van, Linda fired him from Elm Moss Co.; van back door never locks; Keith can't drive, failed test 11x; keys already in ignition; 300 unexplained miles; satnav HOME not Elm Close)
+29 HOME (caravan by the sea, "Brannigan" on gas bottle; 40 Countdown mugs washed, one still WARM; photo of Brannigan + boy with toy pressure washer; back: "our Declan, age seven")
+30 The Son (chat: Dev = Declan Brannigan; doesn't want the house; kept everyone fighting "for fun"; clause four: "my van, and everything in it, to my son"; Dev borrowed van on Sundays; "Not in it. Under it.")
+
 ## Arc 4 plan (28-36), follows 25-27
 28 The Van - who's in the van: it's Keith, but asleep in the passenger seat, he's been sleeping in the van since Linda kicked him out (mirror of Gary in his car). Keith didn't take the keys: they were left in the ignition by whoever posted the statement. Cliff: the van's satnav has one saved address: "HOME" and it's not Elm Close.
 29 HOME - satnav leads to a caravan by the sea; Brannigan's caravan; full of Countdown mugs and a framed photo of a young Dev. Cliff: Dev isn't Dev's real name.
 30 The Son (chat) - Dev is Brannigan's son (seed: runs the chat, knows everything, kept everyone fighting so no one cleaned "last"). Twist: Dev doesn't WANT the house; he wants the van. Why?
+31 Under the Van - must reveal what's under the van (not money - make it surprising but logical, e.g. Brannigan's original moss-free 'clean' record / a second will taped under the chassis).
 31-36: who first grew GM (Chloe? planting so the drive would look neglected?), who used the card (Dev had the card number from the chat group-pay in part 15?), Keith's real identity (Pat's nephew?), the £50k/£60k sender, narrator's initials moss tray.
 
 ## Arc 2: The Wedding (10-18)
@@ -104,4 +110,7 @@ Unpaid seeds to keep: Keith isn't Gary's cousin (who is he? 28-30), Nan's role i
 - Part 25: Countdown theme humming (Nan, paid off 26); Brannigan's jacket (2 made; narrator's in van; Pat's was on her hall hook).
 - Part 26: "whoever grew them first wanted them gone" -> who first grew GM before the wedding? (not Nan; pay off 29-33). Chloe + Nan are a team: what's their goal? (30-34)
 - Part 27: someone with a computer posted the statement; the van keys were taken while narrator was typing in chat (so the taker was NOT in the chat at that moment or typed from a phone in the van). Next heir = Brannigan's son, "in this chat", not Keith.
+- Part 28: van back door never locks (anyone could have planted the USB in 24, pay off 31-33); who started the engine with Keith inside and walked off? (not Dev; 31-34)
+- Part 29: one Countdown mug still warm = someone ELSE uses the caravan besides Dev (Nan? Pat? Chloe? pay off 32-35)
+- Part 30: Dev says he didn't frame the narrator (so card user/Facebook poster is someone else; 31-35); something hidden UNDER the van (31)
 - Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).
