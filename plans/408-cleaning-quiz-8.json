@@ -1,0 +1,54 @@
+{
+ "id": 408,
+ "slug": "cleaning-quiz-8",
+ "mode": "quiz",
+ "title": "Cleaning quiz 8",
+ "title_card": "CLEANING QUIZ",
+ "intro": "Boxing Day quiz. Four questions. Leftovers allowed.",
+ "intro_card": "Boxing Day quiz",
+ "questions": [
+  {
+   "q": "Leftover turkey in the fridge. Eat it within...",
+   "options": [
+    "2 days",
+    "A week",
+    "New Year"
+   ],
+   "answer": 0,
+   "why": "UK food safety advice: keep leftovers in the fridge and eat them within two days."
+  },
+  {
+   "q": "What temperature should your fridge be?",
+   "options": [
+    "5 degrees or below",
+    "Around 10 degrees",
+    "Room temperature"
+   ],
+   "answer": 0,
+   "why": "Between 0 and 5 degrees keeps food cold enough to slow bacteria down."
+  },
+  {
+   "q": "Glasses have a white limescale film. What shifts it?",
+   "options": [
+    "Salt scrub",
+    "A soak in white vinegar",
+    "More dishwasher tablets"
+   ],
+   "answer": 1,
+   "why": "Vinegar is a mild acid. It dissolves limescale without scratching the glass."
+  },
+  {
+   "q": "Shiny wrapping paper. How do you know if it recycles?",
+   "options": [
+    "Recycle all of it",
+    "Do the scrunch test",
+    "If it's red, it recycles"
+   ],
+   "answer": 1,
+   "why": "Scrunch it. If it springs back open, it has plastic or foil and can't be recycled."
+  }
+ ],
+ "outro": "How many did you get? Comment your score down below.",
+ "outro_card": "Comment your score below",
+ "caption": "Boxing Day quiz 🦃🧽 Get all 4 right? Comment your score down below 👇 #cleaningtips #quiz #ukhome #cleantok"
+}
