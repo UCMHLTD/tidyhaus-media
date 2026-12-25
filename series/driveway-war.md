@@ -49,7 +49,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 26 The Stencil (Stencil Express £14.99 on narrator's company card, delivered to no.6; part-7 "paid twice": Gary's payment came off the narrator's own card; Nan has lived in Pat's spare room since the wedding; Nan: "I didn't grow those letters. I grew them back. Whoever grew them first wanted them gone."; Chloe brings back the jacket washed: "did you tell him?")
 27 Framed (chat: card statement posted on Elm Close Facebook page; Nan has never owned a computer (so someone ELSE used the card); Marion: fraud voids the clean, house passes to "my son"; Brannigan had a son, "he's in this chat", Nan: "Wrong man, Gary" (not Keith); narrator's van keys gone, van on drive, engine running)
 
-## Written 2026-12-25 (for 2026-12-26)
+## Scheduled 2026-12-26 (Metricool: 28 08:43, 29 10:17, 30 13:48; WYR 9 12:04, quiz 8 16:22, Spare Key 3 19:07)
 28 The Van (Keith asleep in van, Linda fired him from Elm Moss Co.; van back door never locks; Keith can't drive, failed test 11x; keys already in ignition; 300 unexplained miles; satnav HOME not Elm Close)
 29 HOME (caravan by the sea, "Brannigan" on gas bottle; 40 Countdown mugs washed, one still WARM; photo of Brannigan + boy with toy pressure washer; back: "our Declan, age seven")
 30 The Son (chat: Dev = Declan Brannigan; doesn't want the house; kept everyone fighting "for fun"; clause four: "my van, and everything in it, to my son"; Dev borrowed van on Sundays; "Not in it. Under it.")
