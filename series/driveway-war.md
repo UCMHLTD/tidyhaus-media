@@ -21,6 +21,7 @@ Everyone is invented. Tone: twisty, funny, never graphic; nobody gets hurt, crim
 5. Never resolve a cliffhanger the obvious way. If viewers would guess A, do B, which still makes sense looking back.
 
 ## Posted
+PUBLISHING LOG (2026-12-26 run): really published = 1-10, 14, 15, 16 (11-13 skipped). Schedule: 17, 18, 19 on 26 Dec; 20, 21, 22 on 27 Dec (manual tap-to-publish). 25-27 failed on 25 Dec (Metricool limit) and come back in order later.
 (10-17 posted/scheduled 2026-12-21/22)
 1 The Line - 2 The Counter-Offer - 3 The Initials (GM = Gary Martin, ex-husband) - 4 Group chat finds out
 5 The Bin Heist - 6 The Inspector (Keith) - 7 The Rain - 8 The Truce (water runs downhill) - 9 The Wedding booking (Chloe)
