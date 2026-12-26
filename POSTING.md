@@ -25,7 +25,7 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - 27 Dec: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), quiz 8 20:17 (auto test).
   (Old 20 Dec draft "Grout in 10 seconds" sits at 27 Dec 20:35 as a DRAFT - it will not publish; leave it.)
 - Driveway War next: 23, 24 (chat), 25 ... 30 rendered. Write 31+ on the 28 Dec run.
-- Spare Key next: 3 (rendered), 4-6 (written 26 Dec). Write 7+ on about 28-29 Dec.
+- Spare Key next: 3, 4, 5, 6 (4-6 rendered + frame-checked 26 Dec, ~39-40 s). Write 7+ on about 28-29 Dec.
 - Standalone not yet posted: WYR 6 House guests, quiz 3, quiz 5, quiz 6. WYR 4, 7, 8 and quiz 7 are Christmas-dated: skip.
   Next: WYR 6 (28 Dec), quiz 3 (29 Dec), then write new WYR/quiz.
 
