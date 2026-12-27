@@ -32,3 +32,6 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 ## Retention fix (analytics to 22 Dec: ~650-700 views/video, avg watch 2-7 s of 60 s, 3 followers)
 - New story scripts: 80-100 words (30-40 s), shocking line in the first 2 seconds, no "Part N" said before the hook.
 - Never post two videos within 2 hours (parts 2-9 posted 2 min apart got ~3 views each).
+
+## Formats in testing
+- "mirror" (plans/601, pipeline/mirror.py): Daniel monologue, one picture per key word, red/ink/paper kinetic type. Test render 27 Dec, NOT scheduled; waiting for owner feedback.
