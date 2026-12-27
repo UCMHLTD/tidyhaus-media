@@ -128,7 +128,7 @@ class Scene:
             self.ring = ring
         if photo and L == "dark":
             img = ImageOps.fit(grey(Image.open(photo), 1.2), (W, H), Image.LANCZOS)
-            self.full = ImageEnhance.Brightness(img).enhance(0.42).convert("RGBA")
+            self.full = ImageEnhance.Brightness(img.filter(ImageFilter.GaussianBlur(6))).enhance(0.3).convert("RGBA")
 
     def _layout(self):
         """Stack small line, big words and circle; centre the stack in TikTok's safe area."""

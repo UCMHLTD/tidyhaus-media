@@ -76,6 +76,13 @@
    "big": "*clean* it."
   },
   {
+   "at": "Absolutely",
+   "layout": "red",
+   "small": "Absolutely,",
+   "big": "clean it.",
+   "query": "cleaning spray bottle"
+  },
+  {
    "at": "scrub",
    "layout": "circle",
    "small": "But don't scrub out",
@@ -100,7 +107,7 @@
    "layout": "red",
    "small": "And you will miss",
    "big": "every single mess.",
-   "query": "messy toys floor"
+   "query": "toys scattered on floor"
   }
  ],
  "end_text": "Follow *@tidyhaus.home*",
