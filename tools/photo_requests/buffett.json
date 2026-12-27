@@ -1,0 +1,25 @@
+{
+ "set": "buffett",
+ "queries": {
+  "business": "business handshake office",
+  "yourself": "man mirror reflection",
+  "talk": "people talking conversation",
+  "school": "university graduation",
+  "formulas": "math formulas chalkboard",
+  "mic": "microphone speaker stage",
+  "writing": "handwriting pen paper",
+  "person": "two people meeting coffee",
+  "bulb": "light bulb idea",
+  "piggy": "piggy bank coins",
+  "car": "classic car",
+  "keys": "car keys hand",
+  "road": "open road",
+  "polish": "car polishing",
+  "manual": "reading book",
+  "garage": "garage door house",
+  "body": "runner running",
+  "hands": "old man hands",
+  "rust": "rusty old car",
+  "sunrise": "sunrise mountain"
+ }
+}
