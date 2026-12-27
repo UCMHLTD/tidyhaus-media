@@ -1,0 +1,102 @@
+{
+ "business": {
+  "query": "business handshake office",
+  "by": "089photoshootings",
+  "url": "https://pixabay.com/photos/people-business-meeting-1979261/"
+ },
+ "yourself": {
+  "query": "man mirror reflection",
+  "by": "Simedblack",
+  "url": "https://pixabay.com/photos/mirror-man-darkness-sadness-3864155/"
+ },
+ "talk": {
+  "query": "people talking conversation",
+  "by": "geralt",
+  "url": "https://pixabay.com/photos/team-feedback-report-back-office-2894828/"
+ },
+ "school": {
+  "query": "university graduation",
+  "by": "MauraLBU",
+  "url": "https://pixabay.com/photos/graduate-graduation-success-2038864/"
+ },
+ "formulas": {
+  "query": "math formulas chalkboard",
+  "by": "geralt",
+  "url": "https://pixabay.com/photos/book-read-college-student-students-4126483/"
+ },
+ "mic": {
+  "query": "microphone speaker stage",
+  "by": "ClickerHappy",
+  "url": "https://pixabay.com/photos/mic-microphone-sound-check-sing-1132528/"
+ },
+ "writing": {
+  "query": "handwriting pen paper",
+  "by": "Pexels",
+  "url": "https://pixabay.com/photos/notebook-notes-pen-writing-diary-1840276/"
+ },
+ "person": {
+  "query": "two people meeting coffee",
+  "by": "StartupStockPhotos",
+  "url": "https://pixabay.com/photos/meeting-brainstorming-business-594091/"
+ },
+ "bulb": {
+  "query": "light bulb idea",
+  "by": "jniittymaa0",
+  "url": "https://pixabay.com/photos/light-bulbs-lamps-lights-halogen-1407610/"
+ },
+ "piggy": {
+  "query": "piggy bank coins",
+  "by": "VIMAG",
+  "url": "https://pixabay.com/photos/money-saving-finance-savings-pork-10609804/"
+ },
+ "car": {
+  "query": "classic car",
+  "by": "wal_172619",
+  "url": "https://pixabay.com/photos/vintage-car-classic-car-retro-10498158/"
+ },
+ "keys": {
+  "query": "car keys hand",
+  "by": "olkbp",
+  "url": "https://pixabay.com/photos/key-car-key-hand-man-boy-guy-791390/"
+ },
+ "road": {
+  "query": "open road",
+  "by": "Larisa-K",
+  "url": "https://pixabay.com/photos/road-pavement-landscape-roadway-220058/"
+ },
+ "polish": {
+  "query": "car polishing",
+  "by": "Tama66",
+  "url": "https://pixabay.com/photos/ford-mustang-car-vehicle-red-car-2705402/"
+ },
+ "manual": {
+  "query": "reading book",
+  "by": "Kranich17",
+  "url": "https://pixabay.com/photos/a-book-pages-read-training-novel-5178205/"
+ },
+ "garage": {
+  "query": "garage door house",
+  "by": "Hans",
+  "url": "https://pixabay.com/photos/gate-garage-garage-door-red-49612/"
+ },
+ "body": {
+  "query": "runner running",
+  "by": "kinkate",
+  "url": "https://pixabay.com/photos/jogging-run-sport-jog-sporty-race-2343558/"
+ },
+ "hands": {
+  "query": "old man hands",
+  "by": "sabinevanerp",
+  "url": "https://pixabay.com/photos/people-grown-up-hand-woman-indoors-3190628/"
+ },
+ "rust": {
+  "query": "rusty old car",
+  "by": "Momentmal",
+  "url": "https://pixabay.com/photos/automobile-antique-car-oldtimer-car-2656904/"
+ },
+ "sunrise": {
+  "query": "sunrise mountain",
+  "by": "manbahadur-dawa-pun",
+  "url": "https://pixabay.com/photos/image-10606906/"
+ }
+}
