@@ -1,0 +1,109 @@
+{
+ "id": 601,
+ "slug": "mirror-every-mess",
+ "mode": "mirror",
+ "title": "Every single mess",
+ "voice": "onwK4e9ZLuTAKqWW03F9",
+ "voice_speed": 1.0,
+ "script": "Nobody ever told me this. Your home is not a showroom. It's a record. The ring on the table? Sunday mornings. The crayon on the wall? Somebody learned to draw. The muddy boots by the door? Someone came home. So clean it. Absolutely, clean it. But don't scrub out the life. Because one day this house will be quiet. Spotless. And you will miss every single mess.",
+ "scenes": [
+  {
+   "at": "Nobody",
+   "layout": "type",
+   "small": "Nobody ever",
+   "big": "told me *this.*"
+  },
+  {
+   "at": "showroom",
+   "layout": "circle",
+   "small": "Your home is not a",
+   "big": "showroom.",
+   "query": "modern living room interior"
+  },
+  {
+   "at": "record",
+   "layout": "red",
+   "small": "It's a",
+   "big": "record.",
+   "query": "old family photo album"
+  },
+  {
+   "at": "ring",
+   "layout": "circle",
+   "small": "The ring on",
+   "big": "the table?",
+   "query": "coffee cup wooden table"
+  },
+  {
+   "at": "Sunday",
+   "layout": "dark",
+   "small": "",
+   "big": "*Sunday* mornings.",
+   "query": "breakfast table morning sunlight"
+  },
+  {
+   "at": "crayon",
+   "layout": "circle",
+   "small": "The",
+   "big": "crayon on the wall?",
+   "query": "child crayon drawing"
+  },
+  {
+   "at": "learned",
+   "layout": "red",
+   "small": "Somebody",
+   "big": "learned to draw.",
+   "query": "child drawing"
+  },
+  {
+   "at": "muddy",
+   "layout": "circle",
+   "small": "The",
+   "big": "muddy boots?",
+   "query": "muddy boots doorstep"
+  },
+  {
+   "at": "came",
+   "layout": "dark",
+   "small": "Someone",
+   "big": "came *home.*",
+   "query": "front door home entrance"
+  },
+  {
+   "at": "clean",
+   "layout": "type",
+   "small": "So",
+   "big": "*clean* it."
+  },
+  {
+   "at": "scrub",
+   "layout": "circle",
+   "small": "But don't scrub out",
+   "big": "the *life.*",
+   "query": "family kitchen laughing"
+  },
+  {
+   "at": "quiet",
+   "layout": "dark",
+   "small": "One day this house will be",
+   "big": "*quiet.*",
+   "query": "empty room window"
+  },
+  {
+   "at": "Spotless",
+   "layout": "type",
+   "small": "",
+   "big": "Spotless."
+  },
+  {
+   "at": "miss",
+   "layout": "red",
+   "small": "And you will miss",
+   "big": "every single mess.",
+   "query": "messy toys floor"
+  }
+ ],
+ "end_text": "Follow *@tidyhaus.home*",
+ "caption": "Your home is not a showroom 🏠❤️ Tag someone who needs to hear this 👇 #ukhome #cleantok #home #motivation",
+ "note": "TEST of the mirror format (one picture per key word). Not scheduled."
+}

@@ -947,6 +947,26 @@ def make_animated(plan, slug, wd):
             "caption": plan.get("caption", ""), "script": "", "clips": []}
 
 
+def make_mirror(plan, slug, wd):
+    """Spoken monologue, one picture per key word (pipeline/mirror.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mirror
+    out = os.path.join(VIDEOS, f"{slug}.mp4")
+    global VOICE
+    old, olds = VOICE, os.environ.get("VOICE_SPEED")
+    VOICE = plan.get("voice", "onwK4e9ZLuTAKqWW03F9")  # Daniel narrates
+    os.environ["VOICE_SPEED"] = str(plan.get("voice_speed", 1.0))
+    try:
+        total = mirror.mirror_video(plan, wd, voice, media_duration, http, out, OFFLINE)
+    finally:
+        VOICE = old
+        if olds is None: os.environ.pop("VOICE_SPEED", None)
+        else: os.environ["VOICE_SPEED"] = olds
+    strip(out, os.path.join(VIDEOS, f"{slug}-strip.jpg"))
+    return {"score": None, "review": None, "duration": round(total, 2), "title": plan["title"],
+            "caption": plan.get("caption", ""), "script": plan["script"], "clips": []}
+
+
 # ---------------------------------------------------------------- main
 def make(plan_path):
     plan = json.load(open(plan_path))
@@ -954,7 +974,7 @@ def make(plan_path):
     wd = os.path.join(WORK, slug); os.makedirs(wd, exist_ok=True)
     log("plan", slug)
     if "beats" not in plan:
-        best = {"story": make_story, "wyr": make_animated, "chat": make_chat, "quiz": make_animated}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
+        best = {"story": make_story, "wyr": make_animated, "chat": make_chat, "quiz": make_animated, "mirror": make_mirror}.get(plan.get("mode"), make_footage_first)(plan, slug, wd)
         out = os.path.join(VIDEOS, f"{slug}.mp4")
         frame_at(out, 0.6, 1080).save(os.path.join(VIDEOS, f"{slug}-cover.jpg"), quality=88)
         res = {"id": plan["id"], "slug": slug, "title": best["title"], "video": f"videos/{slug}.mp4",
