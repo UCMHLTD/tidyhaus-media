@@ -17,6 +17,12 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - Re-queued: today's pending posts were rewritten in place (same times) to DW 17, DW 18, SK 1, DW 19 + quiz 3 (auto test).
   Quiz 8 and WYR 9 are Boxing Day-dated: skip.
 
+## Checked 2026-12-28 (for 27 Dec)
+- 27 Dec: NOTHING published (6th day). DW 17, 18, 19, SK 1 (manual) and quiz 3 (auto test) all ERROR "You have reached your Metricool account limit".
+  Auto-publish test failed for the 6th day. Last real TikTok post still 22 Dec 16:11. Owner notified.
+- Re-queued: today's pending posts rewritten in place (same times) to DW 17, DW 18, SK 1, DW 19; WYR 6 House guests 19:44 kept as auto test.
+- 29 Dec scheduled: DW 20 (chat), DW 21, SK 2, DW 22 (manual) + quiz 5 19:44 (auto test). No new parts written (buffer ample while nothing publishes).
+
 ## Analytics (Sunday 27 Dec, TikTok, 20 videos all from 20-22 Dec)
 - Views: first video (20 Dec 21:45) 1909; the 14 others with normal spacing 627-729; the 8 posted 2 min apart on 20 Dec 22:32-22:58 got 2-5; 21 Dec post 0.
 - Avg watch 2-15 s, comments 2 in total, followers 3 (flat since 20 Dec). No new data since 22 Dec because nothing has published.
@@ -32,13 +38,13 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
   Record what really published below and re-queue failed story parts (never skip a story part).
 
 ## Queue (next unposted, in order)
-- 27 Dec: DW 17 09:47, DW 18 12:13, SK 1 14:42, DW 19 17:16 (manual), quiz 3 20:17 (auto test).
-  (Old 20 Dec draft "Grout in 10 seconds" sits at 27 Dec 20:35 as a DRAFT - it will not publish; leave it.)
-- 28 Dec: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), WYR 6 House guests 19:44 (auto test).
-- Driveway War next: 23, 24 (chat), 25 ... 30 rendered (8 parts = ~3 days). Write 31+ once 26 is reached or buffer < 3 days.
-- Spare Key next: 3, 4, 5, 6 rendered (4 days). Write 7+ when SK 4 is scheduled.
-- Standalone not yet posted: quiz 5, quiz 6. Next: quiz 5 (29 Dec), then a NEW WYR (30 Dec, write it), quiz 6 (31 Dec).
+- 28 Dec: DW 17 09:47, DW 18 12:13, SK 1 14:42, DW 19 17:16 (manual), WYR 6 House guests 19:44 (auto test).
+- 29 Dec: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), quiz 5 19:44 (auto test).
+- Driveway War next: 23, 24 (chat), 25 ... 30 rendered. Write 31+ once posts publish again and buffer < 3 days.
+- Spare Key next: 3, 4, 5, 6 rendered. Write 7+ when SK 4 is scheduled.
+- Standalone not yet posted: quiz 6 (and WYR 6 / quiz 5 if their tests fail). Next after quiz 5: a NEW WYR (write it), then quiz 6.
 - While every post errors with the account limit, re-queue each day rather than writing more parts (buffer is ample).
+- Old 20 Dec DRAFT "Grout in 10 seconds" (27 Dec 20:35) will not publish; leave it.
 
 ## Retention fix (analytics to 22 Dec: ~650-700 views/video, avg watch 2-7 s of 60 s, 3 followers)
 - New story scripts: 80-100 words (30-40 s), shocking line in the first 2 seconds, no "Part N" said before the hook.
