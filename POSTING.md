@@ -23,6 +23,12 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - Re-queued: today's pending posts rewritten in place (same times) to DW 17, DW 18, SK 1, DW 19; WYR 6 House guests 19:44 kept as auto test.
 - 29 Dec scheduled: DW 20 (chat), DW 21, SK 2, DW 22 (manual) + quiz 5 19:44 (auto test). No new parts written (buffer ample while nothing publishes).
 
+## Checked 2026-12-29 (for 28 Dec)
+- 28 Dec: NOTHING published (7th day). DW 17, 18, 19, SK 1 (manual) and WYR 6 House guests (auto test) all ERROR "You have reached your Metricool account limit".
+  Auto-publish test failed for the 7th day. Last real TikTok post still 22 Dec 16:11. Owner notified.
+- Re-queued: today's pending posts rewritten in place (same times) to DW 17, DW 18, SK 1, DW 19; quiz 5 19:44 kept as auto test.
+- 30 Dec scheduled: DW 20 (chat), DW 21, SK 2, DW 22 (manual) + WYR 6 House guests 19:44 (auto test, re-used since it never published).
+
 ## Analytics (Sunday 27 Dec, TikTok, 20 videos all from 20-22 Dec)
 - Views: first video (20 Dec 21:45) 1909; the 14 others with normal spacing 627-729; the 8 posted 2 min apart on 20 Dec 22:32-22:58 got 2-5; 21 Dec post 0.
 - Avg watch 2-15 s, comments 2 in total, followers 3 (flat since 20 Dec). No new data since 22 Dec because nothing has published.
@@ -38,8 +44,8 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
   Record what really published below and re-queue failed story parts (never skip a story part).
 
 ## Queue (next unposted, in order)
-- 28 Dec: DW 17 09:47, DW 18 12:13, SK 1 14:42, DW 19 17:16 (manual), WYR 6 House guests 19:44 (auto test).
-- 29 Dec: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), quiz 5 19:44 (auto test).
+- 29 Dec: DW 17 09:47, DW 18 12:13, SK 1 14:42, DW 19 17:16 (manual), quiz 5 19:44 (auto test).
+- 30 Dec: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), WYR 6 House guests 19:44 (auto test).
 - Driveway War next: 23, 24 (chat), 25 ... 30 rendered. Write 31+ once posts publish again and buffer < 3 days.
 - Spare Key next: 3, 4, 5, 6 rendered. Write 7+ when SK 4 is scheduled.
 - Standalone not yet posted: quiz 6 (and WYR 6 / quiz 5 if their tests fail). Next after quiz 5: a NEW WYR (write it), then quiz 6.
