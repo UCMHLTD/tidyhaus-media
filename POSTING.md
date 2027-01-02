@@ -53,7 +53,8 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - 2 Jan pending posts (DW 20 chat, DW 21, SK 2, DW 22) switched to autoPublish true; WYR 6 House guests 19:44 already auto.
 - 3 Jan scheduled (all auto): DW 23 09:47, DW 24 (chat) 12:13, SK 3 14:42, DW 25 17:16, quiz 9 19:44.
 - Quiz 6 retired (voiceover says "Christmas Eve"); quiz 9 = same questions with a new-year intro. Quiz 7/8 are Christmas/Boxing Day: skip.
-- Written + rendered today: DW 31, 32, 33 (chat), 34 and WYR 10 January reset.
+- Written + rendered today: DW 31, 32, 33 (chat), 34, WYR 10 January reset, quiz 9. Stills checked (part labels, titles, end cards OK).
+- Pipeline note: 'rerun-failed-jobs' re-renders at the OLD sha and clashes with newer renders. If a render's commit step fails, trigger workflow_dispatch on main instead.
 
 ## Analytics (Sunday 27 Dec, TikTok, 20 videos all from 20-22 Dec)
 - Views: first video (20 Dec 21:45) 1909; the 14 others with normal spacing 627-729; the 8 posted 2 min apart on 20 Dec 22:32-22:58 got 2-5; 21 Dec post 0.
