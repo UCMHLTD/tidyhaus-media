@@ -90,6 +90,13 @@ PUBLISHING LOG (2026-12-26 run): really published = 1-10, 14, 15, 16 (11-13 skip
 27 Framed - someone is framing the narrator so the "last professional clean" is void and the house goes to... (whoever is next in the will). Van keys missing, van on the drive, engine running.
 Unpaid seeds to keep: Keith isn't Gary's cousin (who is he? 28-30), Nan's role in the offers, who sends the £50k/£60k texts, narrator's initials moss tray.
 
+## Written 2027-01-02 (31-34; rendered, not yet scheduled)
+31 Under the Van (second will gaffer-taped under van, signed the day AFTER Brannigan's funeral; Dev found it 2 yrs ago, never opened; "house goes to whoever Pat chooses"; dead man can't sign -> forgery?; ink is PINK)
+32 The Pink Pen (Brannigan wrote it himself at the bins with Pat's pen; the date was an instruction: "open the day after my funeral"; will is real; Pat knew for 2 yrs, lent the street money to keep everyone on Elm Close until it was found; Pat writes a name, Nan laughs: "he is not going to like this")
+33 The Name (chat: Pat chose Linda AND Gary jointly; Chloe + Nan "working on this since the wedding" (pays off 17 + 26 team); condition on page 2: whoever first grew GM must own up on the drive; Keith: Elm Moss Co never grew it, Pat: "I know, love"; Linda LEFT the group)
+34 Sunday, 9am (Linda grew GM herself the week Gary moved out, tiny letters by the drain; wanted them gone once the street noticed = why she hired narrator in part 1; Gary: "I know. I watered them. Every night. For a year."; page 3 condition is about the narrator's VAN)
+Plan 35-40: page 3 = van must be used for one last Brannigan's job (who books it? the £50k/£60k texter); who sent the £50k/£60k offers (Nan? Chloe?); who used the narrator's card + posted the statement (Chloe? she had the jacket); who started the van with Keith inside; Keith's real identity (Marion's son = Pat's nephew, pays off "Keith isn't your cousin"); narrator's-initials moss tray (21); warm mug at caravan (29); Gary's car handbrake on the line (22).
+
 ## Arc 4: (28-40) keep extending in the same way, planting and paying off.
 
 ## Seeds (details to pay off later; ones marked * were not shown on screen, so reveal them as "something nobody noticed")
@@ -114,4 +121,7 @@ Unpaid seeds to keep: Keith isn't Gary's cousin (who is he? 28-30), Nan's role i
 - Part 28: van back door never locks (anyone could have planted the USB in 24, pay off 31-33); who started the engine with Keith inside and walked off? (not Dev; 31-34)
 - Part 29: one Countdown mug still warm = someone ELSE uses the caravan besides Dev (Nan? Pat? Chloe? pay off 32-35)
 - Part 30: Dev says he didn't frame the narrator (so card user/Facebook poster is someone else; 31-35); something hidden UNDER the van (31)
+- Part 31: will gaffer-taped under van since before the war began (Dev found it on a Sunday). Part 32: Pat lent money to keep everyone on the Close.
+- Part 33: Chloe + Nan's goal = parents share the house (paid). Linda left the group (paid 34).
+- Part 34: page 3 condition about the van (35); Gary watered the GM every night (so who killed the moss the first time? narrator in part 1).
 - Part 17*: Keith's son married Chloe though Keith is "Gary's cousin": later reveal Keith was never Gary's real cousin (24-30).

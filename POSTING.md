@@ -47,6 +47,14 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - Re-queued: today's pending posts rewritten in place (same times) to DW 17, DW 18, SK 1, DW 19; quiz 5 19:44 as auto test.
 - 2 Jan scheduled: DW 20 (chat), DW 21, SK 2, DW 22 (manual) + WYR 6 House guests 19:44 (auto test). No new parts written.
 
+## Checked 2027-01-02 (for 1 Jan)
+- 1 Jan: ALL 5 PUBLISHED. DW 17, DW 18, SK 1, DW 19 (manual, owner tapped publish) and quiz 5 (auto test, live at tiktok.com/@tidyhaus.home/video/7725927486399237409).
+  Metricool auto-publish WORKS AGAIN (first success since 22 Dec). From now on autoPublish TRUE for every post.
+- 2 Jan pending posts (DW 20 chat, DW 21, SK 2, DW 22) switched to autoPublish true; WYR 6 House guests 19:44 already auto.
+- 3 Jan scheduled (all auto): DW 23 09:47, DW 24 (chat) 12:13, SK 3 14:42, DW 25 17:16, quiz 9 19:44.
+- Quiz 6 retired (voiceover says "Christmas Eve"); quiz 9 = same questions with a new-year intro. Quiz 7/8 are Christmas/Boxing Day: skip.
+- Written + rendered today: DW 31, 32, 33 (chat), 34 and WYR 10 January reset.
+
 ## Analytics (Sunday 27 Dec, TikTok, 20 videos all from 20-22 Dec)
 - Views: first video (20 Dec 21:45) 1909; the 14 others with normal spacing 627-729; the 8 posted 2 min apart on 20 Dec 22:32-22:58 got 2-5; 21 Dec post 0.
 - Avg watch 2-15 s, comments 2 in total, followers 3 (flat since 20 Dec). No new data since 22 Dec because nothing has published.
@@ -56,18 +64,17 @@ Everything scheduled from the evening of 22 Dec to 25 Dec 10:23 FAILED: "You hav
 - 5 posts/day, at least 2 h apart, 09:30-21:30 UK, never :00/:30.
 - Story/chat posts use autoPublish FALSE: Metricool pushes a notification to the owner's Metricool app and he taps publish.
   This avoids TikTok's API daily cap (blocked 21 Dec) and keeps the story in order.
-- One standalone post per day (WYR or quiz, alternate) uses autoPublish TRUE as a daily test of Metricool auto-publishing.
-  If a test shows PUBLISHED, Metricool auto-publish works again: switch every post back to autoPublish true.
+- One standalone post per day (WYR or quiz, alternate).
+- SINCE 2 JAN 2027: auto-publish test passed on 1 Jan, so EVERY post uses autoPublish TRUE (no more manual tap-to-publish).
 - Every run: check yesterday's posts in getScheduledPosts. Anything ERROR or still PENDING after its time = not published.
   Record what really published below and re-queue failed story parts (never skip a story part).
 
 ## Queue (next unposted, in order)
-- 1 Jan: DW 17 09:47, DW 18 12:13, SK 1 14:42, DW 19 17:16 (manual), quiz 5 19:44 (auto test).
-- 2 Jan: DW 20 (chat) 09:47, DW 21 12:13, SK 2 14:42, DW 22 17:16 (manual), WYR 6 House guests 19:44 (auto test).
-- Driveway War next: 23, 24 (chat), 25 ... 30 rendered. Write 31+ once posts publish again and buffer < 3 days.
-- Spare Key next: 3, 4, 5, 6 rendered. Write 7+ when SK 4 is scheduled.
-- Standalone not yet posted: quiz 6 (and WYR 6 / quiz 5 if their tests fail). Next after quiz 5: a NEW WYR (write it), then quiz 6.
-- While every post errors with the account limit, re-queue each day rather than writing more parts (buffer is ample).
+- 3 Jan: scheduled (see above).
+- 4 Jan: DW 26, DW 27 (chat), SK 4, DW 28 + WYR 10 January reset (210).
+- Driveway War next after 28: 29, 30 (chat), 31, 32, 33 (chat), 34 rendered. Write 35+ when buffer < 3 days (~5 Jan).
+- Spare Key next: 4, 5, 6 rendered. Write 7+ when SK 4 is scheduled (4 Jan run).
+- Standalone after WYR 10: a NEW quiz (write it; avoid Christmas wording), then a NEW WYR.
 - Old 20 Dec DRAFT "Grout in 10 seconds" (27 Dec 20:35) will not publish; leave it.
 
 ## Retention fix (analytics to 22 Dec: ~650-700 views/video, avg watch 2-7 s of 60 s, 3 followers)
